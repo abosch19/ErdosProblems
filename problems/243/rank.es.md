@@ -80,4 +80,6 @@ Si hubiera $r$ combinaciones linealmente independientes de los $T_j$ con valor r
 
 Un [resultado complementario](ceiling.es.md) demuestra independencia lineal completa para otros pesos, que usan un desplazamiento y el redondeo hacia arriba.
 
+La [nota sobre determinantes de Gram](notes/erdos-243-gram.md) estudia el caso límite de dos residuos de tamaño $O(\sqrt{C_n})$ con pares independientes a distancias acotadas.
+
 **Alcance.** La cota de rango y la equivalencia están formalizadas. La aplicación final es una deducción adicional. Sigue pendiente obtener, a partir de las solas hipótesis de Erdős, una familia con las propiedades del criterio o cualquier otra prueba de la recurrencia.

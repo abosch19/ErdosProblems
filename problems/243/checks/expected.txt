@@ -25,6 +25,8 @@ Matrices de Hankel 432
 === verificar-243-fases.py
 Signos de reciprocidad 414181
 Estados y transiciones (54, 70)
+=== verificar-243-gram.py
+2016 bloques de Gram con 1 a 4 columnas, 1000 ternas enteras, 2500 invariantes racionales, 2500 compresiones y 1250 cambios de base.
 === verificar-243-independencia.py
 Pasos racionales 10110
 Coeficientes de Laurent 6061
