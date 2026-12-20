@@ -1,0 +1,64 @@
+# Erdős 243 · Sumas racionales de recíprocos
+
+[Índice](../../README.es.md) · [English](README.md) · **Español** · [Resumen en PDF](output/pdf/resumen.pdf)
+
+**Problema abierto.** Lean ha verificado el criterio de incrementos acotados en ambos sentidos. La estimación que permitiría aplicar el criterio en general sigue pendiente.
+
+## Pregunta
+
+Sea $(a_n)_{n\ge 0}$ una sucesión estrictamente creciente de enteros positivos tal que
+
+$$
+\lim_{n\to\infty}\frac{a_{n+1}}{a_n^2}=1,
+\qquad \sum_{n\ge 0}\frac{1}{a_n}\in\mathbb Q.
+$$
+
+¿Existe un $N$ tal que $a_{n+1}=a_n^2-a_n+1$ para todo $n\ge N$? [Enunciado de Erdős](https://erdosproblemaday.com/problem/243) · [Informe de avances](https://erdosproblemaday.com/report/243).
+
+## El criterio verificado
+
+Escribimos $P_n=\prod_{j<n}a_j$ con $P_0=1$, y $W_n=P_n/a_n$. Bajo las dos condiciones anteriores y la monotonía y positividad indicadas,
+
+$$
+\begin{aligned}
+&\exists N\ \forall n\ge N,\quad a_{n+1}=a_n^2-a_n+1\\
+&\qquad\Longleftrightarrow\qquad
+\exists B\in\mathbb R\ \exists M\ \forall n\ge M,\quad W_{n+1}-W_n\le B.
+\end{aligned}
+$$
+
+La cota es unilateral. No se restringe la magnitud de los descensos. Véase [`sylvester_iff_bounded_rises`](lean/Erdos243/Observable.lean).
+
+### Por qué funciona
+
+1. **Colas enteras.** Si la suma es $p/q$ con $q>0$, ponemos $D_n=qP_n$ y $C_n=D_n\sum_{j\ge n}1/a_j$. Al restar el prefijo se ve que $C_n$ es entero positivo. Se cumplen $D_{n+1}=a_nD_n$, $C_{n+1}=a_nC_n-D_n$ y $C_{n+1}/C_n\to1$. La última afirmación usa que la cola es asintótica a su primer sumando. [Prueba en Lean](lean/Erdos243/Tails.lean).
+2. **De la cota a los saltos.** Tenemos $C_n=qW_n+C_{n+1}/a_n$. El segundo sumando acaba decreciendo, porque $C_{n+2}<2C_{n+1}$ y $a_{n+1}\ge 2a_n$ para $n$ grande. Así, una cota para los incrementos de $W$ da una cota entera $H\ge 1$ para los de $C$.
+3. **Si falla la recurrencia.** Un salto nulo suficientemente tardío fuerza que todos los siguientes sean nulos, pues $C_{n+1}$ divide al salto siguiente y este es menor en valor absoluto que $C_{n+1}$. Dos saltos nulos consecutivos dan la recurrencia. Por tanto, si esta falla, los saltos acaban siendo enteros no nulos y de tamaño $o(C_n)$, de donde $C_n\to\infty$. [Prueba en Lean](lean/Erdos243/State.lean).
+4. **Un bloque que impide avanzar.** Cada divisor común de $C_n,D_n$ persiste y divide alguna subida posterior, luego es $\le H$. Alcanzado el mayor divisor común posible $G$, los $a_i$ posteriores son coprimos dos a dos. Si $d$ dividiera a dos de ellos, entonces $dG$ dividiría a ambos estados tras el segundo. Elegimos $H$ de estos $a_i$ mayores que $H$. Cuando ya dividen a $D_m$, el teorema chino del resto produce por encima de $C_m$ un bloque de $H$ enteros consecutivos, cada uno múltiplo de uno de los elegidos. Ningún $C_n$ posterior puede ocuparlos, pues tendría un divisor común con $D_n$ mayor que $H$. Para cruzar el bloque hace falta subir al menos $H+1$, contradicción. [Prueba en Lean](lean/Erdos243/Crossings.lean).
+5. **Recíproco.** Con la recurrencia, $a_{n+1}-1=a_n(a_n-1)$. Por tanto $P_n/(a_n-1)$ es constante en una cola, lo que acota $W_n$ y sus incrementos superiores.
+
+### El paso que falta
+
+La hipótesis del límite da $W_{n+1}/W_n=a_n^2/a_{n+1}\to1$. Esto controla el **cambio relativo**. Se necesita controlar el **incremento absoluto hacia arriba**. Por ejemplo, la sucesión auxiliar $w_n=(n+1)^2$ ilustra por qué el límite del cociente, por sí solo, no basta. Ese ejemplo no es un contraejemplo a Erdős, pues falta la estructura aritmética. La [proposición original](lean/Erdos243/Tails.lean) se declara como `Conjecture`. El [teorema de equivalencia](lean/Erdos243/Observable.lean) identifica exactamente la estimación pendiente.
+
+## Cómo revisar el trabajo
+
+| Material | Alcance |
+| --- | --- |
+| [Proyecto Lean y comandos](lean/README.md) | Hipótesis, construcción de las colas, congruencias y criterio |
+| [Axiomas](checks/axioms.txt) · [Informe de verificadores](checks/lean-report.json) | Resultados de la revisión local de los teoremas seleccionados |
+| [Índice de las notas](notes/README.md) | Borradores en español, pendientes de revisión independiente |
+| [Cálculos en Python](checks/README.md) | Comprobaciones finitas de identidades y ejemplos |
+
+## Antecedentes y alcance
+
+La construcción de las colas se relaciona con [Koizumi, teorema 16](https://arxiv.org/abs/2504.05933). El argumento de los incrementos y los bloques prohibidos procede del trabajo de [Cook, §7](https://wcook04.github.io/practical-formal-verification/papers/erdos243-reciprocal-tail-reasoning-surface.pdf). Véanse también [Bado](https://www.researchgate.net/publication/413940355_Prime-Support_Rigidity_and_Primitive_Pseudo-Greedy_Dynamics_Partial_Progress_on_Erdos_Problem_243) y [las notas de DotCSV](https://github.com/dotcsv/ErdosProblems/tree/main/problems/243) para otros criterios y referencias. La formalización y los borradores fueron preparados por OpenAI Codex. No se reivindica prioridad sobre los resultados.
+
+## Regenerar el resumen
+
+Los dos PDF se generan con [el mismo archivo de Python](build_brief.py). Desde esta carpeta, en un entorno virtual con Python 3.12, ejecuta las dos líneas siguientes. Estas dependencias son opcionales para la lectura y las verificaciones.
+
+~~~sh
+python -m pip install -r requirements-pdf.txt
+python build_brief.py
+~~~

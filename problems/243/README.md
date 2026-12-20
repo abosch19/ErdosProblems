@@ -1,0 +1,64 @@
+# Erdős 243 · Rational sums of reciprocals
+
+[Index](../../README.md) · **English** · [Español](README.es.md) · [Two-page PDF](output/pdf/brief.pdf)
+
+**Open problem.** Lean verifies a necessary and sufficient condition in terms of upward increments. Deriving that condition in general remains open.
+
+## Question
+
+Let $(a_n)_{n\ge 0}$ be a strictly increasing sequence of positive integers with
+
+$$
+\lim_{n\to\infty}\frac{a_{n+1}}{a_n^2}=1,
+\qquad \sum_{n\ge 0}\frac{1}{a_n}\in\mathbb Q.
+$$
+
+Must there be an $N$ such that $a_{n+1}=a_n^2-a_n+1$ for every $n\ge N$? [Original question](https://erdosproblemaday.com/problem/243) · [Progress report](https://erdosproblemaday.com/report/243).
+
+## The verified criterion
+
+Write $P_n=\prod_{j<n}a_j$, with $P_0=1$, and $W_n=P_n/a_n$. Under the hypotheses above,
+
+$$
+\begin{aligned}
+&\exists N\ \forall n\ge N,\quad a_{n+1}=a_n^2-a_n+1\\
+&\qquad\Longleftrightarrow\qquad
+\exists B\in\mathbb R\ \exists M\ \forall n\ge M,\quad W_{n+1}-W_n\le B.
+\end{aligned}
+$$
+
+Only upward differences are bounded. The proof allows arbitrary drops. See [`sylvester_iff_bounded_rises`](lean/Erdos243/Observable.lean).
+
+### Proof outline
+
+1. **Integral tails.** Write the sum as $p/q$ with $q>0$. Put $D_n=qP_n$ and $C_n=D_n\sum_{j\ge n}1/a_j$. Subtracting the prefix proves that $C_n$ is a positive integer. Then $D_{n+1}=a_nD_n$, $C_{n+1}=a_nC_n-D_n$ and $C_{n+1}/C_n\to1$. The last assertion follows because each tail is asymptotic to its first term. [Lean proof](lean/Erdos243/Tails.lean).
+2. **Transfer of the bound.** The exact identity $C_n=qW_n+C_{n+1}/a_n$ has an eventually decreasing last term, since eventually $C_{n+2}<2C_{n+1}$ and $a_{n+1}\ge 2a_n$. A bound on the rises of $W$ therefore bounds the rises of $C$ by an integer $H\ge 1$.
+3. **Escape.** A sufficiently late zero difference forces the next difference to vanish by divisibility by $C_{n+1}$ and a strict size bound. Two consecutive zero differences give the recurrence. If it fails, eventually the differences are nonzero integers of size $o(C_n)$, forcing $C_n\to\infty$. [Lean proof](lean/Erdos243/State.lean).
+4. **A forbidden block.** Every common divisor of $C_n,D_n$ persists and divides some later positive rise. Thus it is $\le H$. After a largest such divisor $G$ is attained, the multipliers $a_i$ are pairwise coprime. A divisor $d$ shared by two would make $dG$ common to both states after the second. Choose $H$ later multipliers greater than $H$. Once they divide $D_m$, the Chinese remainder theorem produces a block of $H$ consecutive integers above $C_m$, each divisible by a chosen multiplier. No later numerator can land there, since that would produce a common divisor greater than $H$. Crossing requires a rise of at least $H+1$, a contradiction. [Lean proof](lean/Erdos243/Crossings.lean).
+5. **Converse.** The recurrence gives $a_{n+1}-1=a_n(a_n-1)$. Thus $P_n/(a_n-1)$ is eventually constant, bounding $W_n$ and its upward differences.
+
+### The missing step
+
+The limit gives $W_{n+1}/W_n=a_n^2/a_{n+1}\to1$. This controls **relative change**. We need an upper bound on **absolute increases**. The auxiliary sequence $w_n=(n+1)^2$ illustrates why a ratio limit alone cannot suffice. It lacks the arithmetic structure required for an Erdős counterexample. The [original assertion](lean/Erdos243/Tails.lean) is defined as `Conjecture`. The [equivalence theorem](lean/Erdos243/Observable.lean) isolates exactly the estimate that remains to be proved.
+
+## How to review
+
+| Material | Scope |
+| --- | --- |
+| [Lean project and commands](lean/README.md) | Hypotheses, integral tails, congruences and the criterion |
+| [Axioms](checks/axioms.txt) · [Checker report](checks/lean-report.json) | Local audit of selected theorems |
+| [Index of research notes](notes/README.md) | Spanish drafts awaiting independent review |
+| [Python checks](checks/README.md) | Finite checks of identities and examples |
+
+## Background and scope
+
+The integral tails are related to [Koizumi, Theorem 16](https://arxiv.org/abs/2504.05933). The bounded-rise and forbidden-block argument draws on [Cook, §7](https://wcook04.github.io/practical-formal-verification/papers/erdos243-reciprocal-tail-reasoning-surface.pdf). See also [Bado](https://www.researchgate.net/publication/413940355_Prime-Support_Rigidity_and_Primitive_Pseudo-Greedy_Dynamics_Partial_Progress_on_Erdos_Problem_243) and [DotCSV's notes](https://github.com/dotcsv/ErdosProblems/tree/main/problems/243) for related criteria and credits. OpenAI Codex prepared the formalization and drafts. No claim of priority is made.
+
+## Regenerate the briefs
+
+[One Python file](build_brief.py) produces both PDFs. From this folder, in a Python 3.12 virtual environment, run the following commands. These dependencies are optional for reading and checking the results.
+
+~~~sh
+python -m pip install -r requirements-pdf.txt
+python build_brief.py
+~~~

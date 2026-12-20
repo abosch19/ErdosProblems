@@ -1,0 +1,40 @@
+# Lean 4 · Erdős 243
+
+[English overview](../README.md) · [Resumen en español](../README.es.md) · [Axiom audit](../checks/axioms.txt)
+
+**Scope.** The formal proof covers the reduction to bounded upward increments. `Erdos243.Conjecture` is a definition. The library does not contain a proof of that proposition.
+
+**Alcance.** La biblioteca demuestra la equivalencia con la cota superior para los incrementos. La conjetura completa sigue abierta. Los módulos de Lean se pueden compilar sin ejecutar los experimentos de Python.
+
+## Build and replay / Compilar y verificar
+
+Install [elan](https://github.com/leanprover/elan) and Git. From this directory, the [toolchain](lean-toolchain) and [manifest](lake-manifest.json) select Lean and mathlib v4.37.1. On a fresh checkout, download the compiled dependencies for the imports and then run the checks.
+
+```sh
+lake exe cache get Mathlib.Analysis.SpecificLimits.Normed Mathlib.Data.Nat.ChineseRemainder Mathlib.Data.Int.Cast.Lemmas Mathlib.Data.Nat.GCD.Basic Mathlib.Order.Filter.AtTopBot.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity Mathlib.Tactic.GCongr
+./verify.sh
+```
+
+El primer comando descarga las dependencias precompiladas. Si se omite, Lake puede tardar mucho en compilarlas. El [script](verify.sh) compila la biblioteca, consulta los axiomas de los teoremas seleccionados, compara la salida con el registro y ejecuta `leanchecker`. También se puede llamar al script desde la raíz del repositorio.
+
+## Proof map / Mapa de pruebas
+
+| Module | Key declarations |
+| --- | --- |
+| [State](Erdos243/State.lean) | `Orbit`, `Sylvester`, `jump_identity`, `square_congruence`, `sylvester_of_late_zero`, `escapes` |
+| [Tails](Erdos243/Tails.lean) | `Hypotheses`, `Conjecture`, `summable_reciprocals`, `tail_limit`, `exists_orbit` |
+| [Crossings](Erdos243/Crossings.lean) | `common_persists`, `eventually_coprime`, `Orbit.sylvester_of_bounded_rises` |
+| [Observable](Erdos243/Observable.lean) | `scale`, `BoundedRises`, `sylvester_iff_bounded_rises`, `conjecture_iff_bounded_rises` |
+
+The [library entry point](Erdos243.lean) imports the proofs. [CheckAxioms.lean](CheckAxioms.lean) lists the declarations audited. All currently listed results depend only on `propext`, `Classical.choice` and `Quot.sound`.
+
+## Additional checks / Verificadores adicionales
+
+On Linux with bubblewrap and user namespaces enabled, `lake check --paranoid` checks the default targets in a sandbox. The [saved report](../checks/lean-report.json) has a narrower scope. It records a local check on macOS of a selected export created after `./verify.sh`, with sandboxing unavailable. Dependency resolution and compilation are marked as skipped in that report. They ran separately. The [digest](../checks/export.sha256) identifies that particular export. The large export itself is excluded.
+
+Para preparar la exportación de los teoremas seleccionados, ejecuta desde esta carpeta los siguientes comandos. El segundo requiere Linux con `bwrap`. El informe local de macOS se obtuvo con el aislamiento desactivado sobre una exportación propia. No ejecutes código de terceros sin revisarlo.
+
+```sh
+lake env leanexport Erdos243 -- $(awk '/^#print axioms/ {print $3}' CheckAxioms.lean) > .lake/build/results.ndjson
+lake check --paranoid --json --from-export=.lake/build/results.ndjson
+```

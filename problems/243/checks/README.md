@@ -1,0 +1,29 @@
+# Comprobaciones · Checks
+
+[Español](../README.es.md) · [English](../README.md) · [Lean](../lean/README.md)
+
+## Experimentos finitos
+
+Desde la raíz, ejecuta `python3 scripts/check.py` con Python 3.11 o posterior. Solo usa la biblioteca estándar. El [programa](../../../scripts/check.py) comprueba los enlaces locales, lanza cada cálculo por separado con las aserciones habilitadas y compara la salida completa con [expected.txt](expected.txt).
+
+The command above checks local links, runs the finite calculations with assertions enabled and compares their output to the reference transcript. These calculations cover specific identities or ranges of inputs. They cannot establish a statement about all infinite sequences.
+
+| Script | Prueba finita |
+| --- | --- |
+| [Base](verificar-243.py) | Discriminantes, obstrucciones modulares y caracteres |
+| [Alternancia](verificar-243-alternancia.py) | Paridad, representantes y tramos construidos |
+| [Cuadrados](verificar-243-cuadrados.py) | Congruencias y bloques de alturas |
+| [Desplazados](verificar-243-desplazados.py) | Factores comunes y valores críticos |
+| [Exponentes](verificar-243-exponentes.py) | Determinantes de Hankel y órdenes de Padé |
+| [Fases](verificar-243-fases.py) | Reciprocidad y transiciones entre estados |
+| [Independencia](verificar-243-independencia.py) | Coeficientes formales y recuentos de dimensión |
+| [Inversión](verificar-243-inversion.py) | Identidades de las inversiones racionales |
+| [Primos](verificar-243-primos.py) | Pasos reducidos y persistencia de potencias |
+| [Récords](verificar-243-records.py) | Cancelaciones, cotas de cruce y redondeo |
+| [Subseries](verificar-243-subseries.py) | Transformaciones y espacios de diferencias |
+| [Tres medios](verificar-243-tres-medios.py) | Normas y obstrucciones en el árbol de inversión |
+| [Variación](verificar-243-variacion.py) | Identidades cúbicas y restricciones de repetición |
+
+## Verificación formal
+
+El [listado de axiomas](axioms.txt) corresponde a [los teoremas seleccionados](../lean/CheckAxioms.lean). El [informe JSON](lean-report.json) contiene el resultado para la exportación identificada por su [SHA-256](export.sha256). Consulta el [alcance y los comandos de Lean](../lean/README.md).

@@ -1,0 +1,14 @@
+.DS_Store
+.cache/
+.lake/
+.venv/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.aux
+*.out
+*.log
+*.synctex.gz
+tmp/
+/output/*.zip

@@ -1,0 +1,53 @@
+=== verificar-243-alternancia.py
+Casos de la obstrucción de paridad 1376
+Representantes enumerados 640825
+Tramos comprobados 210
+Ejemplo con numeradores 25 y 29, 10 saltos, a_1 = 143779306139557
+=== verificar-243-cuadrados.py
+Congruencias comprobadas 115200
+B=4, longitud de M en bits=89, pares verificados=128
+B=8, longitud de M en bits=339, pares verificados=1024
+B=12, longitud de M en bits=692, pares verificados=3456
+B=16, longitud de M en bits=1066, pares verificados=8192
+B=24, longitud de M en bits=2153, pares verificados=27648
+B=32, longitud de M en bits=3293, pares verificados=65536
+=== verificar-243-desplazados.py
+Pasos, cancelaciones e imágenes iguales a 1 (94668, 30074, 4336)
+Composiciones y valores críticos (4000, 2000)
+Divisibilidades, imágenes enteras de 1 y pasos constantes (307536, 46463, 16898)
+=== verificar-243-exponentes.py
+Matrices de Hankel 432
+Órdenes de Padé con mapas variables 14
+=== verificar-243-fases.py
+Signos de reciprocidad 414181
+Estados y transiciones (54, 70)
+=== verificar-243-independencia.py
+Pasos racionales 10110
+Coeficientes de Laurent 6061
+Recuentos de dimensión 8190
+Coeficientes de las series 260
+=== verificar-243-inversion.py
+8238 pasos de inversión 25000 pares de identidades 9 rectángulos
+=== verificar-243-primos.py
+318019 transiciones reducidas. 27531 descensos de exponente.
+615 pruebas de cruce sin contraejemplos locales.
+=== verificar-243-records.py
+Transiciones 252105
+Pérdidas de primos o ausencias 156530
+Divisibilidades B² 201684
+Cotas de cruce 514943
+Pasos con redondeo exacto 15
+=== verificar-243-subseries.py
+3236 transformaciones, 2400 espacios de diferencias, 684 cotas de codimensión
+=== verificar-243-tres-medios.py
+Filas del balance 8
+Normas 1156
+Prohibiciones de tercer nivel, -7 no residuo y residuo (262, 57)
+Dependencias probadas 16192
+=== verificar-243-variacion.py
+Primer t por razón ensayada {2: 13652, 3: 61, 4: 1}
+Ternas y repeticiones rechazadas (2263, 8669)
+Identidades cúbicas 10201
+=== verificar-243.py
+24640 casos de discriminantes y 1110 obstrucciones modulares.
+14400 sumas completas de caracteres.

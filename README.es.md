@@ -1,0 +1,32 @@
+# Problemas de Erdős
+
+[English](README.md) · **Español**
+
+Este repositorio reúne notas y demostraciones sobre problemas de Erdős. Cada carpeta explica qué se ha demostrado, qué sigue abierto y cómo reproducir las comprobaciones.
+
+| Problema | Avance | Lectura | Verificación |
+| --- | --- | --- | --- |
+| [#243 · Sumas racionales de recíprocos](problems/243/README.es.md) | Abierto · criterio equivalente demostrado en Lean | [Resumen de 2 páginas](problems/243/output/pdf/resumen.pdf) · [Notas](problems/243/notes/README.md) | [Lean](problems/243/lean/README.md) · [Pruebas finitas](problems/243/checks/README.md) |
+
+## ¿Qué se ha demostrado?
+
+Para el problema 243, sea $W_n=(\prod_{j<n}a_j)/a_n$. Bajo las hipótesis de Erdős, la recurrencia de Sylvester a partir de cierto índice **equivale** a que los incrementos $W_{n+1}-W_n$ estén acotados superiormente desde algún índice. Se permiten descensos arbitrarios. Queda por deducir esa cota de las hipótesis originales.
+
+[Leer el argumento](problems/243/README.es.md) · [Examinar el enunciado formal](problems/243/lean/Erdos243/Observable.lean) · [Pregunta original](https://erdosproblemaday.com/problem/243)
+
+## Cómo comprobar los resultados
+
+Desde la raíz, con Python 3.11+ y, para las pruebas formales, [Lean mediante elan](problems/243/lean/README.md).
+
+```sh
+python3 scripts/check.py
+./problems/243/lean/verify.sh
+```
+
+El primer comando revisa los enlaces locales y reproduce los cálculos finitos. El segundo compila la biblioteca de Lean, compara los axiomas usados y vuelve a verificar las pruebas. Las [notas de investigación](problems/243/notes/README.md) son borradores pendientes de revisión independiente.
+
+## Sobre el proyecto
+
+OpenAI Codex preparó las notas, el código y la formalización. La organización se inspira en [dotcsv/ErdosProblems](https://github.com/dotcsv/ErdosProblems). Este proyecto es independiente. Las referencias de cada resultado se encuentran en su carpeta. No se reivindica prioridad ni revisión externa.
+
+Las correcciones son bienvenidas. Indica el archivo, el enunciado o la línea a revisar y, si es posible, un contraejemplo o una comprobación reproducible.
