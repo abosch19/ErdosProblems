@@ -2,6 +2,8 @@
 
 [Problema 243](../README.es.md) · [Cota de rango](../rank.es.md) · [Verificación aritmética finita](../checks/verificar-243-gram.py)
 
+La [extensión a tramos de longitud variable](erdos-243-tramos.md) incluye un lema de propagación en Lean y una demostración que permite intervalos entre cambios de dirección cada vez más largos bajo una cota cuantitativa.
+
 **Nota de trabajo sin revisión independiente.** Las pruebas de esta nota están en papel. El [argumento general del primer menor](../lean/Erdos243/Rank.lean) sí está verificado en Lean.
 
 ## 1. Enunciado

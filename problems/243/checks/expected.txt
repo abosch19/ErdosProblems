@@ -45,6 +45,8 @@ Cotas de cruce 514943
 Pasos con redondeo exacto 15
 === verificar-243-subseries.py
 3236 transformaciones, 2400 espacios de diferencias, 684 cotas de codimensión
+=== verificar-243-tramos.py
+1200 identidades de cuatro tramos, 1200 extremos y 6678 discriminantes.
 === verificar-243-tres-medios.py
 Filas del balance 8
 Normas 1156

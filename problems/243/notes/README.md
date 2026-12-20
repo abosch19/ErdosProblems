@@ -16,6 +16,7 @@ Las notas suelen empezar en $a_1$. En Lean la sucesión empieza en $a_0$. Con í
 
 | Nota | Qué se estudia |
 | --- | --- |
+| [Tramos proporcionales](erdos-243-tramos.md) | Identidad de extremos, longitudes crecientes y cotas para las colas enteras |
 | [Determinantes de Gram](erdos-243-gram.md) | Dos residuos de tamaño raíz cuadrada, una forma cuadrática y estabilización del divisor común |
 | [Intervalos](erdos-243-intervalos.md) | Subida máxima necesaria al ganar altura en cualquier intervalo |
 | [Dos unidades](../records.es.md) | Criterio verificado en Lean que solo cuenta pasos que baten récord |

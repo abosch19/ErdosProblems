@@ -80,6 +80,6 @@ If $r$ independent linear combinations of the $T_j$ had rational values, we coul
 
 A [complementary result](ceiling.md) proves full linear independence for a different choice of weights involving a shift and rounding up.
 
-The [Gram determinant note](notes/erdos-243-gram.md) studies the critical case of two residues of size $O(\sqrt{C_n})$ with independent pairs at bounded intervals.
+The [Gram determinant note](notes/erdos-243-gram.md) studies the critical case of two residues of size $O(\sqrt{C_n})$ with independent pairs at bounded intervals. The [extension to variable intervals](notes/erdos-243-tramos.md) allows the distances to grow under a quantitative hypothesis. Its endpoint and divisibility lemmas are checked in [Lean](lean/Erdos243/Intervals.lean).
 
 **Scope.** The rank bound and equivalence have been formalized. The last application is an additional deduction. Deriving a suitable family from Erdős's hypotheses alone, or proving the recurrence by another argument, remains open.

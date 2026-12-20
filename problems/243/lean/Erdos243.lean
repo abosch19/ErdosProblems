@@ -5,6 +5,7 @@ public import Erdos243.FloorWeights
 public import Erdos243.Two
 public import Erdos243.RankConverse
 public import Erdos243.Partitions
+public import Erdos243.Intervals
 
 /-!
 Theorems about positive reciprocal sums in Erdős problem 243.

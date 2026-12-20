@@ -69,3 +69,10 @@ import Erdos243
 #print axioms Erdos243.Hypotheses.ceiling_rational_iff
 #print axioms Erdos243.ceilingPart_some
 #print axioms Erdos243.Hypotheses.ceiling_partition_independent
+#print axioms Erdos243.Orbit.quadOn_mul
+#print axioms Erdos243.Orbit.endpoint_dvd
+#print axioms Erdos243.Orbit.endpoint_exact
+#print axioms Erdos243.Orbit.eventually_endpoint_exact
+#print axioms Erdos243.Orbit.eventually_square_block
+#print axioms Erdos243.Orbit.common_dvd_discriminant
+#print axioms Erdos243.Orbit.common_bound_of_discriminants
