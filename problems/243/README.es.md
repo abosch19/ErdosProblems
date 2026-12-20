@@ -61,6 +61,10 @@ $$
 
 La recurrencia equivale a $E_2(N)=O(\sqrt{R_N})$. Solo cuentan las subidas que baten récord. Una caída de cualquier tamaño y su recuperación por debajo del récord anterior no aportan nada. [Prueba del criterio](records.es.md) · [Lean](lean/Erdos243/Two.lean) · [Restricciones para cuatro unidades](notes/erdos-243-cuatro.md).
 
+## Varias sumas racionales
+
+Fijado $r\ge1$, la recurrencia equivale a que existan $r$ columnas de pesos enteros independientes en cada cola, con sumas racionales y $|b_{nj}|/a_n\le f_j(W_n)$ finalmente para funciones no crecientes con $x\prod_j f_j(x)\to0$. La prueba permite huecos arbitrarios entre filas independientes. [Desigualdad de rango y aplicación](rank.es.md) · [Lean](lean/Erdos243/RankWeights.lean).
+
 ## Cómo revisar el trabajo
 
 | Material | Alcance |

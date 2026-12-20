@@ -6,7 +6,7 @@ Research notes and proofs about Erdős problems. Each problem has a short public
 
 | Problem | Progress | Read | Verify |
 | --- | --- | --- | --- |
-| [#243 · Rational sums of reciprocals](problems/243/README.md) | Open · four equivalent criteria proved in Lean | [2-page PDF](problems/243/output/pdf/brief.pdf) · [Spanish notes](problems/243/notes/README.md) | [Lean](problems/243/lean/README.md) · [Finite checks](problems/243/checks/README.md) |
+| [#243 · Rational sums of reciprocals](problems/243/README.md) | Open · five equivalent criteria proved in Lean | [2-page PDF](problems/243/output/pdf/brief.pdf) · [Spanish notes](problems/243/notes/README.md) | [Lean](problems/243/lean/README.md) · [Finite checks](problems/243/checks/README.md) |
 
 ## What has been proved?
 
@@ -17,6 +17,8 @@ A [second verified criterion](problems/243/companions.md) characterizes the recu
 For a concrete test, the [classification of floor weights](problems/243/floor.md) gives a single explicit sum. If $x_n=\sum_{i\ge n}1/a_i$, the recurrence holds exactly when $\sum_n\lfloor a_n/2\rfloor x_{n+1}$ is rational.
 
 The [record criterion](problems/243/records.md) works with the reduced numerators of the tails. In particular, rises by at most two on steps that set new records suffice, even with arbitrary drops and recoveries below the record.
+
+The [rank bound](problems/243/rank.md) allows several weight columns. For example, two independent columns with rational sums and eventual bounds $|b_{n1}|/a_n\le W_n^{-0.7}$ and $|b_{n2}|/a_n\le W_n^{-0.4}$ suffice.
 
 [Read the proof outline](problems/243/README.md) · [Inspect the formal statement](problems/243/lean/Erdos243/Observable.lean) · [Original question](https://erdosproblemaday.com/problem/243)
 

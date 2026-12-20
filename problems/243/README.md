@@ -61,6 +61,10 @@ $$
 
 The recurrence is equivalent to $E_2(N)=O(\sqrt{R_N})$. Only rises setting new records count. Arbitrarily large drops and recoveries below the previous record contribute zero. [Proof of the criterion](records.md) · [Lean](lean/Erdos243/Two.lean) · [Further restrictions for jumps up to four](notes/erdos-243-cuatro.md).
 
+## Several rational sums
+
+For each fixed $r\ge1$, the recurrence is equivalent to the existence of $r$ integer weight columns independent on every tail, with rational sums and $|b_{nj}|/a_n\le f_j(W_n)$ eventually for nonincreasing functions such that $x\prod_j f_j(x)\to0$. The proof allows arbitrary gaps between independent rows. [Rank inequality and application](rank.md) · [Lean](lean/Erdos243/RankWeights.lean).
+
 ## How to review
 
 | Material | Scope |

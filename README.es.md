@@ -6,7 +6,7 @@ Este repositorio reúne notas y demostraciones sobre problemas de Erdős. Cada c
 
 | Problema | Avance | Lectura | Verificación |
 | --- | --- | --- | --- |
-| [#243 · Sumas racionales de recíprocos](problems/243/README.es.md) | Abierto · cuatro criterios equivalentes demostrados en Lean | [Resumen de 2 páginas](problems/243/output/pdf/resumen.pdf) · [Notas](problems/243/notes/README.md) | [Lean](problems/243/lean/README.md) · [Pruebas finitas](problems/243/checks/README.md) |
+| [#243 · Sumas racionales de recíprocos](problems/243/README.es.md) | Abierto · cinco criterios equivalentes demostrados en Lean | [Resumen de 2 páginas](problems/243/output/pdf/resumen.pdf) · [Notas](problems/243/notes/README.md) | [Lean](problems/243/lean/README.md) · [Pruebas finitas](problems/243/checks/README.md) |
 
 ## ¿Qué se ha demostrado?
 
@@ -17,6 +17,8 @@ Un [segundo criterio verificado](problems/243/companions.es.md) caracteriza la r
 La [clasificación de los pesos con parte entera](problems/243/floor.es.md) permite usar una suma concreta. Si $x_n=\sum_{i\ge n}1/a_i$, la recurrencia se cumple exactamente cuando $\sum_n\lfloor a_n/2\rfloor x_{n+1}$ es racional.
 
 El [criterio de los récords](problems/243/records.es.md) usa los numeradores de las colas en forma irreducible. En particular, basta que las subidas que baten récord sean de dos unidades como máximo. Los descensos y las recuperaciones por debajo del récord pueden ser arbitrarios.
+
+La [cota de rango](problems/243/rank.es.md) permite usar varias columnas de pesos. Para dos columnas independientes con sumas racionales, bastan por ejemplo las cotas $|b_{n1}|/a_n\le W_n^{-0.7}$ y $|b_{n2}|/a_n\le W_n^{-0.4}$ desde cierto índice.
 
 [Leer el argumento](problems/243/README.es.md) · [Examinar el enunciado formal](problems/243/lean/Erdos243/Observable.lean) · [Pregunta original](https://erdosproblemaday.com/problem/243)
 

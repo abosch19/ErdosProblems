@@ -3,11 +3,13 @@ module
 public import Erdos243.Catalogue
 public import Erdos243.FloorWeights
 public import Erdos243.Two
+public import Erdos243.RankConverse
 
 /-!
 Theorems about positive reciprocal sums in Erdős problem 243.
 Entry points include `Erdos243.sylvester_iff_bounded_rises`,
 `Erdos243.sylvester_iff_hasCompanion`,
+`Erdos243.Hypotheses.sylvester_iff_hasRank`,
 `Erdos243.Hypotheses.sylvester_iff_record_excess` and
 `Erdos243.Hypotheses.floor_sum_rational_iff`.
 -/
@@ -33,5 +35,12 @@ public theorem catalogue_iff_record_excess :
   rw [catalogue_iff_conjecture]
   exact ⟨fun H a h => h.sylvester_iff_record_excess.mp (H a h),
     fun H a h => h.sylvester_iff_record_excess.mpr (H a h)⟩
+
+/-- The number of simultaneous independent families can be fixed in advance. -/
+public theorem catalogue_iff_rank {r : ℕ} (hr : 0 < r) :
+    CatalogueStatement ↔ ∀ a : ℕ → ℕ, Hypotheses a → HasRank a r := by
+  rw [catalogue_iff_conjecture]
+  exact ⟨fun H a h => (h.sylvester_iff_hasRank hr).mp (H a h),
+    fun H a h => (h.sylvester_iff_hasRank hr).mpr (H a h)⟩
 
 end Erdos243

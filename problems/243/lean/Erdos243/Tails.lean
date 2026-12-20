@@ -162,10 +162,9 @@ theorem tail_ratio :
   field_simp
 
 /-- All the arithmetic hypotheses of an orbit follow from the question itself. -/
-theorem exists_orbit :
-    ∃ (s : Orbit a) (q : ℕ), 0 < q ∧ s.D = denominator a q ∧
+theorem orbit_for (r : ℚ) (hr : (∑' i, (a i : ℝ)⁻¹) = (r : ℝ)) :
+    ∃ s : Orbit a, s.D = denominator a r.den ∧
       ∀ n, (s.C n : ℝ) = s.D n * tail a n := by
-  obtain ⟨r, hr⟩ := h.rational
   let D := denominator a r.den
   let C (n : ℕ) := (h.tail_integral r hr n).choose
   have hc (n : ℕ) : (C n : ℝ) = D n * tail a n := (h.tail_integral r hr n).choose_spec
@@ -199,7 +198,14 @@ theorem exists_orbit :
     exact_mod_cast hn
   let s : Orbit a := ⟨C, D, fun n => by exact_mod_cast pc n,
       h.denominator_pos r.den r.den_pos, sc, hd, sm⟩
-  exact ⟨s, r.den, r.den_pos, rfl, hc⟩
+  exact ⟨s, rfl, hc⟩
+
+theorem exists_orbit :
+    ∃ (s : Orbit a) (q : ℕ), 0 < q ∧ s.D = denominator a q ∧
+      ∀ n, (s.C n : ℝ) = s.D n * tail a n := by
+  obtain ⟨r, hr⟩ := h.rational
+  obtain ⟨s,hd,hc⟩ := h.orbit_for r hr
+  exact ⟨s, r.den, r.den_pos, hd, hc⟩
 
 end Hypotheses
 end Erdos243

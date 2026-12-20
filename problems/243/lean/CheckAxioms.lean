@@ -48,3 +48,14 @@ import Erdos243
 #print axioms Erdos243.Hypotheses.reduced_tail
 #print axioms Erdos243.Hypotheses.sylvester_iff_record_excess
 #print axioms Erdos243.catalogue_iff_record_excess
+#print axioms Erdos243.Minor.first_lower
+#print axioms Erdos243.Orbit.residue_rank_bound
+#print axioms Erdos243.Orbit.residue_independent
+#print axioms Erdos243.Hypotheses.bounded_slope_tail
+#print axioms Erdos243.Hypotheses.weight_rank_bound
+#print axioms Erdos243.Hypotheses.scale_escapes
+#print axioms Erdos243.Hypotheses.sylvester_of_weight_rank
+#print axioms Erdos243.Hypotheses.pulse_independent
+#print axioms Erdos243.Hypotheses.telescoping_rational
+#print axioms Erdos243.Hypotheses.sylvester_iff_hasRank
+#print axioms Erdos243.catalogue_iff_rank
