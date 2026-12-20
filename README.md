@@ -22,6 +22,8 @@ The [rank bound](problems/243/rank.md) allows several weight columns. For exampl
 
 A separate [linear independence result](problems/243/ceiling.md) holds under the original hypotheses alone. For any positive rational $\gamma$, take $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$. The sums of $B_n x_{n+1}$ over any partition into infinite sets are linearly independent over $\mathbb Q$ together with $1$.
 
+[A sum of one suffices](problems/243/normalization.md). Lean verifies the reduction to any prescribed positive rational sum and any admissible finite prefix.
+
 A [finite construction](problems/243/notes/erdos-243-patrones.md) shows that the reduced numerators can follow arbitrary finite patterns of nonzero jumps up to a common square factor. [Lean verifies the modular criterion](problems/243/lean/Erdos243/Realization.lean). The prime distribution argument is on paper.
 
 [Read the proof outline](problems/243/README.md) · [Inspect the formal statement](problems/243/lean/Erdos243/Observable.lean) · [Original question](https://erdosproblemaday.com/problem/243)

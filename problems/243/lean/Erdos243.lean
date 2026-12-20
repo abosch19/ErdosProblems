@@ -10,6 +10,7 @@ public import Erdos243.Inverse
 public import Erdos243.Degree
 public import Erdos243.LocalColumn
 public import Erdos243.Realization
+public import Erdos243.Normalization
 
 /-!
 Theorems about positive reciprocal sums in Erdős problem 243.

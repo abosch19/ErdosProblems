@@ -106,3 +106,14 @@ import Erdos243
 #print axioms Erdos243.Realization.compatible_iff
 #print axioms Erdos243.Realization.realize
 #print axioms Erdos243.Realization.columns_iff
+#print axioms Erdos243.Normalization.avoiding_greedy
+#print axioms Erdos243.Normalization.avoiding_fraction
+#print axioms Erdos243.Normalization.harmonic_prefix
+#print axioms Erdos243.Normalization.fill_below
+#print axioms Erdos243.Normalization.prescribe
+#print axioms Erdos243.Normalization.prescribed_iff
+#print axioms Erdos243.Normalization.sum_one_iff
+#print axioms Erdos243.Normalization.prescribe_prefix
+#print axioms Erdos243.Normalization.prefix_iff
+#print axioms Erdos243.Normalization.flat_iff
+#print axioms Erdos243.Normalization.unit_residues_iff

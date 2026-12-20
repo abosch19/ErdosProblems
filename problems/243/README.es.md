@@ -17,6 +17,10 @@ $$
 
 La versión con enteros no nulos admite un prefijo finito de términos negativos. [Lean verifica la equivalencia](lean/Erdos243/Catalogue.lean) entre esa versión, la de enteros positivos y la que usa sumabilidad en $\mathbb Q$ en [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/243.lean).
 
+## Basta tratar la suma uno
+
+La [normalización](normalization.es.md) permite fijar de antemano cualquier suma racional positiva e incluso cualquier prefijo admisible de denominadores. Solo se modifica una parte finita de la sucesión. [Lean](lean/Erdos243/Normalization.lean) también verifica la equivalencia con un problema de congruencias en el que ambos valores iniciales son uno.
+
 ## El criterio verificado
 
 Escribimos $P_n=\prod_{j<n}a_j$ con $P_0=1$, y $W_n=P_n/a_n$. Bajo las dos condiciones anteriores y la monotonía y positividad indicadas,
