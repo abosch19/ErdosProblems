@@ -2,6 +2,8 @@
 
 Nota de investigación sobre el [problema 243 de Erdős](https://erdosproblemaday.com/problem/243), sin revisión independiente. Estudiamos el obstáculo que presenta la inversión de las colas. El resultado de esta nota se refiere a raíces **racionales**. Al volver al problema original se obtiene una alternativa precisa que incluye el caso de polinomios sin raíz racional pero con raíz módulo todos los primos.
 
+La [extensión a grados crecientes](erdos-243-grados.md) obtiene otro criterio cuando hay muchas columnas disponibles.
+
 ## 1. Enunciado del lema de rigidez
 
 Sean $1\le h_0,\ldots,h_{m+1}\le H$ enteros y $z_0=0$, $z_{k+1}=z_k+h_k$. La inversión en la columna $j$ consiste en hallar los números $Y_{k,j}$ para $0\le k\le j$ que resuelven

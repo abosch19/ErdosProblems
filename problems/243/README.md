@@ -69,6 +69,10 @@ For each fixed $r\ge1$, the recurrence is equivalent to the existence of $r$ int
 
 Take $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$ with $\gamma>0$ rational and bounded integers $c_n$. Then $\sum c_n B_n x_{n+1}$ is rational if and only if $c_n=0$ eventually. It follows that all parts of any partition into infinite sets give linearly independent sums together with $1$. [Proof](ceiling.md) · [Lean](lean/Erdos243/Partitions.lean) · [Algebraic extension on paper](notes/erdos-243-techos.md).
 
+## Inverting the tails
+
+A [draft in Spanish](notes/erdos-243-grados.md) considers $a_n^2/a_{n+1}=1+\lambda/n+o(1/n)$ for $\lambda\ge1$. If the sum were rational, almost all inverse columns on certain intervals would require growing algebraic degree for a real solution. The tails yield modular solutions. Whether these are compatible with those high degrees remains open. [Lean](lean/Erdos243/Inverse.lean) verifies the modular identity and a growth bound for affine branches. The algebraic geometry argument is on paper.
+
 ## How to review
 
 | Material | Scope |

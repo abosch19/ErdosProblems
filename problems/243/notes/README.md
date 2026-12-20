@@ -39,6 +39,7 @@ Las notas suelen empezar en $a_1$. En Lean la sucesión empieza en $a_0$. Con í
 | [Variación](erdos-243-variacion.md) | Frecuencia necesaria de cambios de salto |
 | [Exponente tres medios](erdos-243-tres-medios.md) | Límites de tamaño y variación de incrementos positivos |
 | [Inversión](erdos-243-inversion.md) | Diferencia entre tener raíces racionales y tener raíces modulares |
+| [Grados algebraicos](erdos-243-grados.md) | Cuántas columnas pueden tener inversas reales de grado bajo si las colas crecen a una tasa regular |
 
 ### Otras series asociadas a la misma sucesión
 

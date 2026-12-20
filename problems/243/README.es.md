@@ -69,6 +69,10 @@ Fijado $r\ge1$, la recurrencia equivale a que existan $r$ columnas de pesos ente
 
 Si $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$ para $\gamma>0$ racional y los $c_n$ son enteros acotados, $\sum c_n B_n x_{n+1}$ es racional si y solo si $c_n=0$ finalmente. Se deduce independencia lineal para todas las partes de cualquier partición en conjuntos infinitos, junto con $1$. [Prueba del teorema](ceiling.es.md) · [Lean](lean/Erdos243/Partitions.lean) · [Extensión algebraica en papel](notes/erdos-243-techos.md).
 
+## Inversiones de las colas
+
+Una [nota en revisión](notes/erdos-243-grados.md) estudia el régimen $a_n^2/a_{n+1}=1+\lambda/n+o(1/n)$, con $\lambda\ge1$. Si la suma fuera racional, en ciertos intervalos casi todas las columnas inversas requerirían un grado algebraico creciente para tener una solución real. Las colas dan soluciones modulares, y sigue sin saberse si son incompatibles con esos grados altos. [Lean](lean/Erdos243/Inverse.lean) comprueba la solución modular y una cota para tramos afines. La parte de geometría algebraica se desarrolla en papel.
+
 ## Cómo revisar el trabajo
 
 | Material | Alcance |

@@ -17,6 +17,7 @@ The command above checks local links, runs the finite calculations with assertio
 | [Desplazados](verificar-243-desplazados.py) | Factores comunes y valores críticos |
 | [Exponentes](verificar-243-exponentes.py) | Determinantes de Hankel y órdenes de Padé |
 | [Fases](verificar-243-fases.py) | Reciprocidad y transiciones entre estados |
+| [Grados](verificar-243-grados.py) | Columnas modulares, productos de polinomios y crecimiento de los saltos de una recta |
 | [Gram](verificar-243-gram.py) | Determinantes de bloques, invariantes y agrupación de vectores proporcionales |
 | [Independencia](verificar-243-independencia.py) | Coeficientes formales y recuentos de dimensión |
 | [Inversión](verificar-243-inversion.py) | Identidades de las inversiones racionales |

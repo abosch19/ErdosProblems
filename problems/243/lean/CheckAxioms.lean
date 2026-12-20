@@ -76,3 +76,10 @@ import Erdos243
 #print axioms Erdos243.Orbit.eventually_square_block
 #print axioms Erdos243.Orbit.common_dvd_discriminant
 #print axioms Erdos243.Orbit.common_bound_of_discriminants
+#print axioms Erdos243.Orbit.inverse_column
+#print axioms Erdos243.Inverse.affine_step
+#print axioms Erdos243.Inverse.slope_rational
+#print axioms Erdos243.Inverse.slope_denominator
+#print axioms Erdos243.Inverse.slope_divides
+#print axioms Erdos243.Inverse.last_jump
+#print axioms Erdos243.Inverse.affine_constant

@@ -2,16 +2,16 @@
 
 [English overview](../README.md) · [Resumen en español](../README.es.md) · [Axiom audit](../checks/axioms.txt)
 
-**Scope.** The formal proof covers bounded rises, [reduced numerator records](../records.md), rational weighted sums, [the rank bound](../rank.md), [interval identities](../notes/erdos-243-tramos.md), the [classification for floor weights](../floor.md) and [linear independence for partitions with ceiling weights](../ceiling.md). `Erdos243.Conjecture` is a definition. The library does not contain a proof of that proposition.
+**Scope.** The formal proof covers bounded rises, [reduced numerator records](../records.md), rational weighted sums, [the rank bound](../rank.md), [interval identities](../notes/erdos-243-tramos.md), [modular columns and affine branches](../notes/erdos-243-grados.md), the [classification for floor weights](../floor.md) and [linear independence for partitions with ceiling weights](../ceiling.md). `Erdos243.Conjecture` is a definition. The library does not contain a proof of that proposition.
 
-**Alcance.** La biblioteca demuestra cinco equivalencias mediante una cota para los incrementos, [los récords de los numeradores](../records.es.md), [una segunda suma racional](../companions.es.md), [el rango de varias sumas](../rank.es.md) y [una suma con partes enteras](../floor.es.md). También verifica dos lemas sobre [extremos de intervalos y divisibilidad](../notes/erdos-243-tramos.md). Además demuestra [la independencia lineal de las sumas con techo](../ceiling.es.md). La conjetura completa sigue abierta. Los módulos de Lean se pueden compilar sin ejecutar los experimentos de Python.
+**Alcance.** La biblioteca demuestra cinco equivalencias mediante una cota para los incrementos, [los récords de los numeradores](../records.es.md), [una segunda suma racional](../companions.es.md), [el rango de varias sumas](../rank.es.md) y [una suma con partes enteras](../floor.es.md). También verifica lemas sobre [extremos de intervalos y divisibilidad](../notes/erdos-243-tramos.md) y sobre [columnas modulares y ramas afines](../notes/erdos-243-grados.md). El argumento que produce la recta a partir de muchas columnas de grado bajo queda fuera de esta formalización. Además demuestra [la independencia lineal de las sumas con techo](../ceiling.es.md). La conjetura completa sigue abierta. Los módulos de Lean se pueden compilar sin ejecutar los experimentos de Python.
 
 ## Build and replay / Compilar y verificar
 
 Install [elan](https://github.com/leanprover/elan) and Git. From this directory, the [toolchain](lean-toolchain) and [manifest](lake-manifest.json) select Lean and mathlib v4.37.1. On a fresh checkout, download the compiled dependencies for the imports and then run the checks.
 
 ```sh
-lake exe cache get Mathlib.Analysis.SpecificLimits.Normed Mathlib.Data.Nat.ChineseRemainder Mathlib.Data.Int.Cast.Lemmas Mathlib.Data.Nat.GCD.Basic Mathlib.Order.Filter.AtTopBot.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity Mathlib.Tactic.GCongr Mathlib.Algebra.Order.Ring.Abs Mathlib.Topology.Instances.Rat Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.Nat.Prime.Defs
+lake exe cache get Mathlib.Analysis.SpecificLimits.Normed Mathlib.Data.Nat.ChineseRemainder Mathlib.Data.Int.Cast.Lemmas Mathlib.Data.Nat.GCD.Basic Mathlib.Order.Filter.AtTopBot.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity Mathlib.Tactic.GCongr Mathlib.Algebra.Order.Ring.Abs Mathlib.Topology.Instances.Rat Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.Nat.Prime.Defs Mathlib.RingTheory.Coprime.Lemmas
 ./verify.sh
 ```
 
@@ -31,6 +31,7 @@ El primer comando descarga las dependencias precompiladas. Si se omite, Lake pue
 | [Observable](Erdos243/Observable.lean) | `scale`, `BoundedRises`, `sylvester_iff_bounded_rises`, `conjecture_iff_bounded_rises` |
 | [Residues](Erdos243/Residues.lean) | `LinearResidue`, `residue_determinant`, `sylvester_of_bounded_residue` |
 | [Intervals](Erdos243/Intervals.lean) | `QuadOn`, `endpoint_dvd`, `endpoint_exact`, `eventually_square_block`, `common_bound_of_discriminants` |
+| [Inverse](Erdos243/Inverse.lean) | `inverse_column`, `affine_step`, `slope_rational`, `slope_denominator`, `slope_divides`, `last_jump`, `affine_constant` |
 | [Weighted](Erdos243/Weighted.lean) | `WeightBound`, `HasCompanion`, `weighted_summable_norm`, `weighted_remainder_bound` |
 | [Companion](Erdos243/Companion.lean) | `sylvester_of_companion`, `sylvester_weight_rational`, `sylvester_iff_hasCompanion` |
 | [Rank](Erdos243/Rank.lean) | `TailIndependent`, `Minor.first_lower`, `residue_rank_bound`, `residue_independent` |

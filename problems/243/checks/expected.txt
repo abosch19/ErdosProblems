@@ -25,6 +25,10 @@ Matrices de Hankel 432
 === verificar-243-fases.py
 Signos de reciprocidad 414181
 Estados y transiciones (54, 70)
+=== verificar-243-grados.py
+Identidades modulares: 5265, con divisor no invertible: 4329
+Productos de polinomios en 32 ventanas: 320
+Tramos afines de siete pasos: 332
 === verificar-243-gram.py
 2016 bloques de Gram con 1 a 4 columnas, 1000 ternas enteras, 2500 invariantes racionales, 2500 compresiones y 1250 cambios de base.
 === verificar-243-independencia.py
