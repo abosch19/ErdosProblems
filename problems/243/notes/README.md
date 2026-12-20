@@ -24,6 +24,7 @@ Las notas suelen empezar en $a_1$. En Lean la sucesión empieza en $a_0$. Con í
 | [Récords](erdos-243-records.md) | Cancelaciones individuales y acumuladas al cruzar nuevos máximos |
 | [Persistencia de primos](erdos-243-primos.md) | Saltos de los numeradores al reducir las fracciones |
 | [Fases](erdos-243-fases.md) | Reciprocidad cuadrática en el caso de subidas de tamaño hasta tres |
+| [Separación de dos sucesiones](erdos-243-separacion.md) | Reconstrucción del término anterior y coincidencia de colas a partir de una relación lineal pequeña |
 | [Factores nuevos](erdos-243-factores.md) | Divisores del término y de algunos desplazamientos |
 | [Términos desplazados](erdos-243-desplazados.md) | Factores comunes entre términos consecutivos menos uno |
 | [Alternancia](erdos-243-alternancia.md) | Clasificación y construcción de tramos finitos alternantes |

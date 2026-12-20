@@ -13,7 +13,7 @@
 Install [elan](https://github.com/leanprover/elan) and Git. From this directory, the [toolchain](lean-toolchain) and [manifest](lake-manifest.json) select Lean and mathlib v4.37.1. On a fresh checkout, download the compiled dependencies for the imports and then run the checks.
 
 ```sh
-lake exe cache get Mathlib.Analysis.SpecificLimits.Normed Mathlib.Data.Nat.ChineseRemainder Mathlib.Data.Int.Cast.Lemmas Mathlib.Data.Nat.GCD.Basic Mathlib.Order.Filter.AtTopBot.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity Mathlib.Tactic.GCongr Mathlib.Algebra.Order.Ring.Abs Mathlib.Topology.Instances.Rat Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.Nat.Prime.Defs Mathlib.RingTheory.Coprime.Lemmas Mathlib.RingTheory.Polynomial.Eisenstein.Criterion Mathlib.RingTheory.Polynomial.GaussLemma Mathlib.FieldTheory.IntermediateField.Adjoin.Basic Mathlib.NumberTheory.LegendreSymbol.Basic Mathlib.Data.Nat.Factorization.Induction Mathlib.Data.Rat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.Analysis.PSeries
+lake exe cache get Mathlib.Analysis.SpecificLimits.Normed Mathlib.Data.Nat.ChineseRemainder Mathlib.Data.Int.Cast.Lemmas Mathlib.Data.Nat.GCD.Basic Mathlib.Order.Filter.AtTopBot.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity Mathlib.Tactic.GCongr Mathlib.Algebra.Order.Ring.Abs Mathlib.Topology.Instances.Rat Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.Nat.Prime.Defs Mathlib.RingTheory.Coprime.Lemmas Mathlib.RingTheory.Polynomial.Eisenstein.Criterion Mathlib.RingTheory.Polynomial.GaussLemma Mathlib.FieldTheory.IntermediateField.Adjoin.Basic Mathlib.NumberTheory.LegendreSymbol.Basic Mathlib.Data.Nat.Factorization.Induction Mathlib.Data.Rat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.Analysis.PSeries Mathlib.Data.Rat.Lemmas
 ./verify.sh
 ```
 
@@ -40,6 +40,8 @@ El primer comando descarga las dependencias precompiladas. Si se omite, Lake pue
 | [LocalColumn](Erdos243/LocalColumn.lean) | `last_column_real`, `every_modulus`, `modular_without_rational` |
 | [Egyptian](Erdos243/Egyptian.lean) | `avoiding_greedy`, `avoiding_fraction`, `harmonic_prefix`, `fill_below` |
 | [Normalization](Erdos243/Normalization.lean) | `prescribe`, `sum_one_iff`, `prescribe_prefix`, `prefix_iff`, `flat_iff`, `unit_residues_iff` |
+| [Backward](Erdos243/Backward.lean) | `critical_cases`, `second_identity`, `unique_pair`, `backward_affine`, `power_denominator` |
+| [Separation](Erdos243/Separation.lean) | `Match.slope_one`, `equal_tails_of_matches`, `clean_pair`, `window` |
 | [Weighted](Erdos243/Weighted.lean) | `WeightBound`, `HasCompanion`, `weighted_summable_norm`, `weighted_remainder_bound` |
 | [Companion](Erdos243/Companion.lean) | `sylvester_of_companion`, `sylvester_weight_rational`, `sylvester_iff_hasCompanion` |
 | [Rank](Erdos243/Rank.lean) | `TailIndependent`, `Minor.first_lower`, `residue_rank_bound`, `residue_independent` |
@@ -68,6 +70,8 @@ The [library entry point](Erdos243.lean) imports the proofs and contains `catalo
 La demostración usa la inclusión topológica de los racionales en los reales, la estabilidad de la suma ante la supresión de un prefijo finito y el hecho de que la recurrencia solo se exige desde algún índice. El proyecto enuncia las tres versiones localmente. No importa ni presupone el teorema abierto de la base externa.
 
 [Normalization](../normalization.md) further reduces the conjecture to any prescribed positive rational total and admissible finite prefix. The equivalent integral formulation has both initial coordinates equal to one. [Explicación en español](../normalization.es.md).
+
+The [separation argument](../notes/erdos-243-separacion.md) uses an external bound for integral points on hyperelliptic curves. Lean proves the algebra behind the two quartics and the finite propagation argument once a sequence of affine relations is given. The asymptotic separation result is a paper proof.
 
 ## Additional checks / Verificadores adicionales
 

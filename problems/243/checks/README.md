@@ -25,6 +25,7 @@ The command above checks local links, runs the finite calculations with assertio
 | [Patrones](verificar-243-patrones.py) | Alturas repetidas, módulos con multiplicidad, suma prescrita e hipótesis de Eisenstein |
 | [Primos](verificar-243-primos.py) | Pasos reducidos y persistencia de potencias |
 | [Récords](verificar-243-records.py) | Cancelaciones, cotas de cruce y redondeo |
+| [Separación](verificar-243-separacion.py) | Cuárticas, retroceso de relaciones afines, denominadores y descomposición de colas |
 | [Subseries](verificar-243-subseries.py) | Transformaciones y espacios de diferencias |
 | [Tramos](verificar-243-tramos.py) | Identidad para cuatro tramos, congruencia de extremos y divisibilidad de discriminantes |
 | [Tres medios](verificar-243-tres-medios.py) | Normas y obstrucciones en el árbol de inversión |

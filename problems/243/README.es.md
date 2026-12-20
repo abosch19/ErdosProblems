@@ -83,6 +83,10 @@ Una [construcción en papel](notes/erdos-243-patrones.md) realiza cualquier list
 
 Las columnas de un tramo pueden alcanzar el [grado algebraico máximo](lean/Erdos243/Degree.lean). Incluso una [columna con soluciones para todo módulo](notes/erdos-243-local.md) puede carecer de solución racional. [Lean comprueba el ejemplo](lean/Erdos243/LocalColumn.lean).
 
+## ¿Cuándo coinciden dos sucesiones?
+
+Según la [nota sobre separación](notes/erdos-243-separacion.md), si $a$ y $b$ satisfacen las hipótesis, una diferencia $|a_n-b_m|\le\exp(\theta\min(n,m))$ para índices suficientemente grandes y $0<\theta<(\log 2)/12800$ obliga a que las dos colas coincidan término a término. La nota incluye una versión con relaciones lineales y un criterio de reconstrucción del denominador anterior. [Lean verifica la parte aritmética final](lean/Erdos243/Separation.lean). La cota sobre ecuaciones hiperelípticas y el argumento asintótico se usan en papel.
+
 ## Cómo revisar el trabajo
 
 | Material | Alcance |

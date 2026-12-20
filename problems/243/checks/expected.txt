@@ -56,6 +56,11 @@ Pérdidas de primos o ausencias 156530
 Divisibilidades B² 201684
 Cotas de cruce 514943
 Pasos con redondeo exacto 15
+=== verificar-243-separacion.py
+Identidades de las dos cuárticas: 14406
+Relaciones en los dos sentidos: 4096
+Trayectorias de denominadores con cuatro pasos: 11025
+Descomposiciones de colas y factores de cancelación: 1800
 === verificar-243-subseries.py
 3236 transformaciones, 2400 espacios de diferencias, 684 cotas de codimensión
 === verificar-243-tramos.py

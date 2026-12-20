@@ -83,6 +83,10 @@ A [paper construction in Spanish](notes/erdos-243-patrones.md) realizes any fini
 
 The inverse columns in a finite block can have [maximal algebraic degree](lean/Erdos243/Degree.lean). Even a [column with a solution modulo every positive integer](notes/erdos-243-local.md) can have no rational solution. [Lean checks this example](lean/Erdos243/LocalColumn.lean).
 
+## When do two tails coincide?
+
+The [separation note](notes/erdos-243-separacion.md) shows that for two sequences satisfying the hypotheses, $|a_n-b_m|\le\exp(\theta\min(n,m))$ at sufficiently large indices forces identical tails starting at those positions, for any fixed $0<\theta<(\log 2)/12800$. It treats linear relations as well and gives a criterion for identifying the preceding denominator. [Lean checks the final arithmetic argument](lean/Erdos243/Separation.lean). The hyperelliptic bound and the asymptotic argument are used on paper.
+
 ## How to review
 
 | Material | Scope |
