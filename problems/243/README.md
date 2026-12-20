@@ -82,6 +82,18 @@ Take $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$ with $\gamma>0$ rational and bounded i
 
 The integral tails are related to [Koizumi, Theorem 16](https://arxiv.org/abs/2504.05933). The bounded-rise and forbidden-block argument draws on [Cook, §7](https://wcook04.github.io/practical-formal-verification/papers/erdos243-reciprocal-tail-reasoning-surface.pdf). See also [Bado](https://www.researchgate.net/publication/413940355_Prime-Support_Rigidity_and_Primitive_Pseudo-Greedy_Dynamics_Partial_Progress_on_Erdos_Problem_243) and [DotCSV's notes](https://github.com/dotcsv/ErdosProblems/tree/main/problems/243) for related criteria and credits. OpenAI Codex prepared the formalization and drafts. No claim of priority is made.
 
+### What DotCSV published
+
+[DotCSV's index](https://github.com/dotcsv/ErdosProblems/blob/main/problems/243/README.md) lists three EPAD submissions. Here $r_n=a_n^2/a_{n+1}$. Each verdict refers to the EPAD review of that submission on 18 December 2026.
+
+| Submission | Scope of the claim | EPAD verdict |
+| --- | --- | --- |
+| [Regular rates](https://erdosproblemaday.com/submission/gjq7zh) | If $r_n=1+\lambda/n+o(n^{-\lambda})$ for fixed $\lambda>1$, the sum is irrational. DotCSV credits a [14 December antecedent](https://github.com/techno-optimist/erdos-frontier-atlas/tree/main/experiments/codex-243-tails-20261214). | VERIFIED |
+| [Quadratic profiles](https://erdosproblemaday.com/submission/tfx7sg) | Runs of agreement of $C_n$ with a fixed quadratic polynomial and additional criteria on second differences. | PARTIAL |
+| [One-sided bound](https://erdosproblemaday.com/submission/vn8hxe) | Recurrence under the eventual bound $r_n\le 1+1/n+c/(n\log n)$ for $c<5/3$. | UNVERIFIED |
+
+These verdicts refer to the linked submissions. This project's [classification of ceiling weights](ceiling.md) and [rank inequality](rank.md) concern auxiliary sums. The Lean checks are local. None of these results by itself settles the general conjecture.
+
 ## Regenerate the briefs
 
 [One Python file](build_brief.py) produces both PDFs. From this folder, in a Python 3.12 virtual environment, run the following commands. These dependencies are optional for reading and checking the results.

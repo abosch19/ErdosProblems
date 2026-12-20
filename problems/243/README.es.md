@@ -82,6 +82,18 @@ Si $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$ para $\gamma>0$ racional y los $c_n$ son
 
 La construcción de las colas se relaciona con [Koizumi, teorema 16](https://arxiv.org/abs/2504.05933). El argumento de los incrementos y los bloques prohibidos procede del trabajo de [Cook, §7](https://wcook04.github.io/practical-formal-verification/papers/erdos243-reciprocal-tail-reasoning-surface.pdf). Véanse también [Bado](https://www.researchgate.net/publication/413940355_Prime-Support_Rigidity_and_Primitive_Pseudo-Greedy_Dynamics_Partial_Progress_on_Erdos_Problem_243) y [las notas de DotCSV](https://github.com/dotcsv/ErdosProblems/tree/main/problems/243) para otros criterios y referencias. La formalización y los borradores fueron preparados por OpenAI Codex. No se reivindica prioridad sobre los resultados.
 
+### Qué publicó DotCSV
+
+El [índice de DotCSV](https://github.com/dotcsv/ErdosProblems/blob/main/problems/243/README.es.md) enlaza tres envíos a EPAD. En esta tabla $r_n=a_n^2/a_{n+1}$, y el dictamen corresponde a la revisión de cada envío del 18 de diciembre de 2026.
+
+| Envío | Alcance del enunciado | Dictamen de EPAD |
+| --- | --- | --- |
+| [Tasas regulares](https://erdosproblemaday.com/submission/gjq7zh) | Si $r_n=1+\lambda/n+o(n^{-\lambda})$ con $\lambda>1$ fija, la suma es irracional. DotCSV reconoce un [antecedente del 14 de diciembre](https://github.com/techno-optimist/erdos-frontier-atlas/tree/main/experiments/codex-243-tails-20261214). | VERIFIED |
+| [Perfiles cuadráticos](https://erdosproblemaday.com/submission/tfx7sg) | Tramos en que $C_n$ coincide con un polinomio cuadrático fijo y criterios adicionales sobre segundas diferencias. | PARTIAL |
+| [Cota unilateral](https://erdosproblemaday.com/submission/vn8hxe) | Recurrencia bajo $r_n\le 1+1/n+c/(n\log n)$ finalmente, con $c<5/3$. | UNVERIFIED |
+
+Estos dictámenes se refieren a los envíos enlazados. La [clasificación de pesos con techo](ceiling.es.md) y la [desigualdad de rango](rank.es.md) de este proyecto estudian sumas auxiliares. La comprobación de Lean es local. Ninguno de estos resultados decide por sí solo la conjetura general.
+
 ## Regenerar el resumen
 
 Los dos PDF se generan con [el mismo archivo de Python](build_brief.py). Desde esta carpeta, en un entorno virtual con Python 3.12, ejecuta las dos líneas siguientes. Estas dependencias son opcionales para la lectura y las verificaciones.
