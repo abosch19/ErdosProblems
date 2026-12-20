@@ -22,6 +22,8 @@ La [cota de rango](problems/243/rank.es.md) permite usar varias columnas de peso
 
 Hay además un [resultado de independencia lineal](problems/243/ceiling.es.md) que vale sin hipótesis adicionales. Si $\gamma>0$ es racional y $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$, las sumas de $B_n x_{n+1}$ sobre cualquier partición en conjuntos infinitos son linealmente independientes sobre $\mathbb Q$ junto con el número $1$.
 
+Una [construcción finita](problems/243/notes/erdos-243-patrones.md) permite que los numeradores reducidos sigan cualquier patrón finito de saltos no nulos multiplicados por un cuadrado común. [Lean verifica el criterio modular](problems/243/lean/Erdos243/Realization.lean). El argumento de distribución de primos está en papel.
+
 [Leer el argumento](problems/243/README.es.md) · [Examinar el enunciado formal](problems/243/lean/Erdos243/Observable.lean) · [Pregunta original](https://erdosproblemaday.com/problem/243)
 
 ## Cómo comprobar los resultados

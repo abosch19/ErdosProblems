@@ -71,7 +71,13 @@ Si $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$ para $\gamma>0$ racional y los $c_n$ son
 
 ## Inversiones de las colas
 
-Una [nota en revisión](notes/erdos-243-grados.md) estudia el régimen $a_n^2/a_{n+1}=1+\lambda/n+o(1/n)$, con $\lambda\ge1$. Si la suma fuera racional, en ciertos intervalos casi todas las columnas inversas requerirían un grado algebraico creciente para tener una solución real. Las colas dan soluciones modulares, y sigue sin saberse si son incompatibles con esos grados altos. [Lean](lean/Erdos243/Inverse.lean) comprueba la solución modular y una cota para tramos afines. La parte de geometría algebraica se desarrolla en papel.
+Una [nota en revisión](notes/erdos-243-grados.md) estudia el régimen $a_n^2/a_{n+1}=1+\lambda/n+o(1/n)$, con $\lambda\ge1$. Si la suma fuera racional, en ciertos intervalos casi todas las columnas inversas requerirían un grado algebraico creciente para tener una solución real. Queda por determinar si la existencia de las soluciones modulares en una misma órbita infinita excluye esos grados bajo la tasa indicada. [Lean](lean/Erdos243/Inverse.lean) comprueba la solución modular y una cota para tramos afines. La parte de geometría algebraica se desarrolla en papel.
+
+## Qué permiten las congruencias en un tramo finito
+
+Una [construcción en papel](notes/erdos-243-patrones.md) realiza cualquier lista finita de saltos enteros no nulos, multiplicados todos por el mismo cuadrado, entre numeradores reducidos primos. Permite fijar la suma racional positiva y retrasar el bloque tanto como se quiera. Las sucesiones construidas acaban cumpliendo la recurrencia. [Lean](lean/Erdos243/Realization.lean) demuestra el criterio de realización para alturas repetidas y distingue el caso en que se fija un solo denominador inicial para todas las longitudes.
+
+Las columnas de un tramo pueden alcanzar el [grado algebraico máximo](lean/Erdos243/Degree.lean). Incluso una [columna con soluciones para todo módulo](notes/erdos-243-local.md) puede carecer de solución racional. [Lean comprueba el ejemplo](lean/Erdos243/LocalColumn.lean).
 
 ## Cómo revisar el trabajo
 

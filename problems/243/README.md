@@ -71,7 +71,13 @@ Take $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$ with $\gamma>0$ rational and bounded i
 
 ## Inverting the tails
 
-A [draft in Spanish](notes/erdos-243-grados.md) considers $a_n^2/a_{n+1}=1+\lambda/n+o(1/n)$ for $\lambda\ge1$. If the sum were rational, almost all inverse columns on certain intervals would require growing algebraic degree for a real solution. The tails yield modular solutions. Whether these are compatible with those high degrees remains open. [Lean](lean/Erdos243/Inverse.lean) verifies the modular identity and a growth bound for affine branches. The algebraic geometry argument is on paper.
+A [draft in Spanish](notes/erdos-243-grados.md) considers $a_n^2/a_{n+1}=1+\lambda/n+o(1/n)$ for $\lambda\ge1$. If the sum were rational, almost all inverse columns on certain intervals would require growing algebraic degree for a real solution. Whether the modular solutions from one infinite orbit rule out these high degrees under this rate assumption remains open. [Lean](lean/Erdos243/Inverse.lean) verifies the modular identity and a growth bound for affine branches. The algebraic geometry argument is on paper.
+
+## What finite congruences allow
+
+A [paper construction in Spanish](notes/erdos-243-patrones.md) realizes any finite list of nonzero signed integer jumps, multiplied by one common square, between prime reduced numerators. One can prescribe the positive rational sum and place the block arbitrarily late. Each sequence constructed is eventually Sylvester. [Lean](lean/Erdos243/Realization.lean) proves the realization criterion for repeated heights and the version that requires one fixed initial denominator for every finite horizon.
+
+The inverse columns in a finite block can have [maximal algebraic degree](lean/Erdos243/Degree.lean). Even a [column with a solution modulo every positive integer](notes/erdos-243-local.md) can have no rational solution. [Lean checks this example](lean/Erdos243/LocalColumn.lean).
 
 ## How to review
 

@@ -38,6 +38,15 @@ Recuentos de dimensión 8190
 Coeficientes de las series 260
 === verificar-243-inversion.py
 8238 pasos de inversión 25000 pares de identidades 9 rectángulos
+=== verificar-243-local.py
+Raíces simultáneas para los primos < 2000 y cinco potencias primas
+Órbita acoplada con m=1, C₀=167073434908299, D₀=136957143229244565087586650401297982124614148435527710291233361245976902
+=== verificar-243-patrones.py
+Alturas [241, 277, 241, 313, 241, 277, 313, 349], residuo de D₀ módulo el producto = 34246088188597637254, a₀ = 294472848218356560
+Alturas [241, 277, 241, 313, 241, 277, 313, 277], residuo de D₀ módulo el producto = 16846423442939582551, a₀ = 190839972914399145
+18 inserciones con suma prescrita, incluidas alturas terminales repetidas
+Clases de denominadores en 216 ternas: 602 válidas de 9261
+Hipótesis del criterio de grado: 1122 columnas
 === verificar-243-primos.py
 318019 transiciones reducidas. 27531 descensos de exponente.
 615 pruebas de cruce sin contraejemplos locales.

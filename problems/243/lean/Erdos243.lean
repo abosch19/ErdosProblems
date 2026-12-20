@@ -7,6 +7,9 @@ public import Erdos243.RankConverse
 public import Erdos243.Partitions
 public import Erdos243.Intervals
 public import Erdos243.Inverse
+public import Erdos243.Degree
+public import Erdos243.LocalColumn
+public import Erdos243.Realization
 
 /-!
 Theorems about positive reciprocal sums in Erdős problem 243.

@@ -21,6 +21,8 @@ The command above checks local links, runs the finite calculations with assertio
 | [Gram](verificar-243-gram.py) | Determinantes de bloques, invariantes y agrupación de vectores proporcionales |
 | [Independencia](verificar-243-independencia.py) | Coeficientes formales y recuentos de dimensión |
 | [Inversión](verificar-243-inversion.py) | Identidades de las inversiones racionales |
+| [Soluciones locales](verificar-243-local.py) | Raíces por potencias primas y una órbita con cuatro saltos prescritos |
+| [Patrones](verificar-243-patrones.py) | Alturas repetidas, módulos con multiplicidad, suma prescrita e hipótesis de Eisenstein |
 | [Primos](verificar-243-primos.py) | Pasos reducidos y persistencia de potencias |
 | [Récords](verificar-243-records.py) | Cancelaciones, cotas de cruce y redondeo |
 | [Subseries](verificar-243-subseries.py) | Transformaciones y espacios de diferencias |

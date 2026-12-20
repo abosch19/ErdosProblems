@@ -39,6 +39,8 @@ Las notas suelen empezar en $a_1$. En Lean la sucesión empieza en $a_0$. Con í
 | [Variación](erdos-243-variacion.md) | Frecuencia necesaria de cambios de salto |
 | [Exponente tres medios](erdos-243-tres-medios.md) | Límites de tamaño y variación de incrementos positivos |
 | [Inversión](erdos-243-inversion.md) | Diferencia entre tener raíces racionales y tener raíces modulares |
+| [Patrones finitos](erdos-243-patrones.md) | Saltos prescritos hasta una potencia común, alturas primas repetidas y grados máximos |
+| [Soluciones locales](erdos-243-local.md) | Una columna sin puntos racionales que admite solución para todo módulo y aparece en una órbita |
 | [Grados algebraicos](erdos-243-grados.md) | Cuántas columnas pueden tener inversas reales de grado bajo si las colas crecen a una tasa regular |
 
 ### Otras series asociadas a la misma sucesión
