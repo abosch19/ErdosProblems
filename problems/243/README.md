@@ -41,6 +41,10 @@ Only upward differences are bounded. The proof allows arbitrary drops. See [`syl
 
 The limit gives $W_{n+1}/W_n=a_n^2/a_{n+1}\to1$. This controls **relative change**. We need an upper bound on **absolute increases**. The auxiliary sequence $w_n=(n+1)^2$ illustrates why a ratio limit alone cannot suffice. It lacks the arithmetic structure required for an Erdős counterexample. The [original assertion](lean/Erdos243/Tails.lean) is defined as `Conjecture`. The [equivalence theorem](lean/Erdos243/Observable.lean) isolates exactly the estimate that remains to be proved.
 
+## Another equivalence proved in Lean
+
+Let $x_n=\sum_{i\ge n}1/a_i$. The recurrence is also equivalent to the existence of integer weights $b_n$, nonzero infinitely often, with $P_n|b_n|\le K a_n^2$ eventually and $\sum b_nx_{n+1}$ rational. A determinant divisible by $C_{n+1}$ eventually has absolute value smaller than that integer. [Step-by-step proof](companions.md) · [Lean source](lean/Erdos243/Companion.lean).
+
 ## How to review
 
 | Material | Scope |

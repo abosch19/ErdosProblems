@@ -2,16 +2,16 @@
 
 [English overview](../README.md) · [Resumen en español](../README.es.md) · [Axiom audit](../checks/axioms.txt)
 
-**Scope.** The formal proof covers the reduction to bounded upward increments. `Erdos243.Conjecture` is a definition. The library does not contain a proof of that proposition.
+**Scope.** The formal proof covers the bounded-rise and rational weighted sum criteria. `Erdos243.Conjecture` is a definition. The library does not contain a proof of that proposition.
 
-**Alcance.** La biblioteca demuestra la equivalencia con la cota superior para los incrementos. La conjetura completa sigue abierta. Los módulos de Lean se pueden compilar sin ejecutar los experimentos de Python.
+**Alcance.** La biblioteca demuestra dos equivalencias, una mediante una cota para los incrementos y otra mediante [una segunda suma racional](../companions.es.md). La conjetura completa sigue abierta. Los módulos de Lean se pueden compilar sin ejecutar los experimentos de Python.
 
 ## Build and replay / Compilar y verificar
 
 Install [elan](https://github.com/leanprover/elan) and Git. From this directory, the [toolchain](lean-toolchain) and [manifest](lake-manifest.json) select Lean and mathlib v4.37.1. On a fresh checkout, download the compiled dependencies for the imports and then run the checks.
 
 ```sh
-lake exe cache get Mathlib.Analysis.SpecificLimits.Normed Mathlib.Data.Nat.ChineseRemainder Mathlib.Data.Int.Cast.Lemmas Mathlib.Data.Nat.GCD.Basic Mathlib.Order.Filter.AtTopBot.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity Mathlib.Tactic.GCongr
+lake exe cache get Mathlib.Analysis.SpecificLimits.Normed Mathlib.Data.Nat.ChineseRemainder Mathlib.Data.Int.Cast.Lemmas Mathlib.Data.Nat.GCD.Basic Mathlib.Order.Filter.AtTopBot.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity Mathlib.Tactic.GCongr Mathlib.Algebra.Order.Ring.Abs
 ./verify.sh
 ```
 
@@ -25,6 +25,9 @@ El primer comando descarga las dependencias precompiladas. Si se omite, Lake pue
 | [Tails](Erdos243/Tails.lean) | `Hypotheses`, `Conjecture`, `summable_reciprocals`, `tail_limit`, `exists_orbit` |
 | [Crossings](Erdos243/Crossings.lean) | `common_persists`, `eventually_coprime`, `Orbit.sylvester_of_bounded_rises` |
 | [Observable](Erdos243/Observable.lean) | `scale`, `BoundedRises`, `sylvester_iff_bounded_rises`, `conjecture_iff_bounded_rises` |
+| [Residues](Erdos243/Residues.lean) | `LinearResidue`, `residue_determinant`, `sylvester_of_bounded_residue` |
+| [Weighted](Erdos243/Weighted.lean) | `WeightBound`, `HasCompanion`, `weighted_summable_norm`, `weighted_remainder_bound` |
+| [Companion](Erdos243/Companion.lean) | `sylvester_of_companion`, `sylvester_weight_rational`, `sylvester_iff_hasCompanion` |
 
 The [library entry point](Erdos243.lean) imports the proofs. [CheckAxioms.lean](CheckAxioms.lean) lists the declarations audited. All currently listed results depend only on `propext`, `Classical.choice` and `Quot.sound`.
 

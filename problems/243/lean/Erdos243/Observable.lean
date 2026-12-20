@@ -68,8 +68,8 @@ theorem sylvester_of_bounded_rises (h : Hypotheses a) (hb : BoundedRises a) :
   have he := hr.trans ((mul_le_mul_of_nonneg_left hn hq).trans hH.le)
   exact_mod_cast (show (s.C (n+1) : ℝ) ≤ (s.C n : ℝ) + H by linarith)
 
-theorem bounded_rises_of_sylvester (ha : StrictMono a) (hs : Sylvester a) :
-    BoundedRises a := by
+theorem product_le_of_sylvester (ha : StrictMono a) (hs : Sylvester a) :
+    ∃ B : ℕ, ∀ᶠ n in atTop, denominator a 1 n ≤ B * a n := by
   obtain ⟨n₀,h₀⟩ := hs
   obtain ⟨N,hN,hN'⟩ := ((eventually_ge_atTop n₀).and (tendsto_atTop.mp ha.tendsto_atTop 2)).exists
   let B := denominator a 1 N
@@ -83,11 +83,17 @@ theorem bounded_rises_of_sylvester (ha : StrictMono a) (hs : Sylvester a) :
       nlinarith [Nat.mul_le_mul_left (a k) ih, congrArg (B * ·) (h₀ k (by omega))]
   refine ⟨B, ?_⟩
   filter_upwards [eventually_ge_atTop N] with n hn
+  exact (Nat.le_add_right _ _).trans (bound n hn)
+
+theorem bounded_rises_of_sylvester (ha : StrictMono a) (hs : Sylvester a) :
+    BoundedRises a := by
+  obtain ⟨B,hB⟩ := product_le_of_sylvester ha hs
+  refine ⟨B, ?_⟩
+  filter_upwards [(tendsto_add_atTop_nat 1).eventually hB] with n hn
   refine (sub_le_self _ (scale_nonneg a n)).trans ?_
   have hp : (0:ℝ) < a (n+1) := by exact_mod_cast ha (Nat.lt_succ_self n) |>.trans_le' (Nat.zero_le _)
   apply (div_le_iff₀ hp).mpr
-  exact_mod_cast (show denominator a 1 (n+1) ≤ B * a (n+1) from
-    (Nat.le_add_right _ _).trans (bound (n+1) (by omega)))
+  exact_mod_cast (show denominator a 1 (n+1) ≤ B * a (n+1) from hn)
 
 /-- Both directions are proved. The right-hand condition is not known in general. -/
 theorem sylvester_iff_bounded_rises (h : Hypotheses a) :
