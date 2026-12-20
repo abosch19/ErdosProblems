@@ -23,3 +23,13 @@ import Erdos243
 #print axioms Erdos243.catalogue_iff_bounded_rises
 #print axioms Erdos243.catalogue_iff_companion
 #print axioms Erdos243.integer_iff_conjecture
+#print axioms Erdos243.Orbit.exact_of_bounded_determinants
+#print axioms Erdos243.Orbit.eventually_proportional
+#print axioms Erdos243.Orbit.sylvester_of_bounded_cross_products
+#print axioms Erdos243.Hypotheses.slopes_summable_norm
+#print axioms Erdos243.Hypotheses.sylvester_of_slow_slopes
+#print axioms Erdos243.Hypotheses.rational_iff_exact_weights
+#print axioms Erdos243.Hypotheses.floor_summable
+#print axioms Erdos243.Hypotheses.floor_sum_rational_iff
+#print axioms Erdos243.Hypotheses.half_sum_rational_iff
+#print axioms Erdos243.catalogue_iff_half_sum

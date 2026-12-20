@@ -47,6 +47,10 @@ The limit gives $W_{n+1}/W_n=a_n^2/a_{n+1}\to1$. This controls **relative change
 
 Let $x_n=\sum_{i\ge n}1/a_i$. The recurrence is also equivalent to the existence of integer weights $b_n$, nonzero infinitely often, with $P_n|b_n|\le K a_n^2$ eventually and $\sum b_nx_{n+1}$ rational. A determinant divisible by $C_{n+1}$ eventually has absolute value smaller than that integer. [Step-by-step proof](companions.md) · [Lean source](lean/Erdos243/Companion.lean).
 
+## An explicit test
+
+The [complete classification of sums with floor weights](floor.md) yields a third equivalence. The sum $\sum_n\lfloor a_n/2\rfloor x_{n+1}$ is rational if and only if the recurrence holds. The sum $\sum_n a_n x_{n+1}$ is always irrational. [Formal theorems](lean/Erdos243/FloorWeights.lean).
+
 ## How to review
 
 | Material | Scope |

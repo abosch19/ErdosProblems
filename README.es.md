@@ -6,13 +6,15 @@ Este repositorio reúne notas y demostraciones sobre problemas de Erdős. Cada c
 
 | Problema | Avance | Lectura | Verificación |
 | --- | --- | --- | --- |
-| [#243 · Sumas racionales de recíprocos](problems/243/README.es.md) | Abierto · dos criterios equivalentes demostrados en Lean | [Resumen de 2 páginas](problems/243/output/pdf/resumen.pdf) · [Notas](problems/243/notes/README.md) | [Lean](problems/243/lean/README.md) · [Pruebas finitas](problems/243/checks/README.md) |
+| [#243 · Sumas racionales de recíprocos](problems/243/README.es.md) | Abierto · tres criterios equivalentes demostrados en Lean | [Resumen de 2 páginas](problems/243/output/pdf/resumen.pdf) · [Notas](problems/243/notes/README.md) | [Lean](problems/243/lean/README.md) · [Pruebas finitas](problems/243/checks/README.md) |
 
 ## ¿Qué se ha demostrado?
 
 Para el problema 243, sea $W_n=(\prod_{j<n}a_j)/a_n$. Bajo las hipótesis de Erdős, la recurrencia de Sylvester a partir de cierto índice **equivale** a que los incrementos $W_{n+1}-W_n$ estén acotados superiormente desde algún índice. Se permiten descensos arbitrarios. Queda por deducir esa cota de las hipótesis originales.
 
 Un [segundo criterio verificado](problems/243/companions.es.md) caracteriza la recurrencia mediante la existencia de pesos enteros que dan una suma racional de colas. La existencia de esos pesos también está abierta en general.
+
+La [clasificación de los pesos con parte entera](problems/243/floor.es.md) permite usar una suma concreta. Si $x_n=\sum_{i\ge n}1/a_i$, la recurrencia se cumple exactamente cuando $\sum_n\lfloor a_n/2\rfloor x_{n+1}$ es racional.
 
 [Leer el argumento](problems/243/README.es.md) · [Examinar el enunciado formal](problems/243/lean/Erdos243/Observable.lean) · [Pregunta original](https://erdosproblemaday.com/problem/243)
 

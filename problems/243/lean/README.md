@@ -2,9 +2,9 @@
 
 [English overview](../README.md) · [Resumen en español](../README.es.md) · [Axiom audit](../checks/axioms.txt)
 
-**Scope.** The formal proof covers the bounded-rise and rational weighted sum criteria. `Erdos243.Conjecture` is a definition. The library does not contain a proof of that proposition.
+**Scope.** The formal proof covers bounded rises, rational weighted sums and the [classification for floor weights](../floor.md). `Erdos243.Conjecture` is a definition. The library does not contain a proof of that proposition.
 
-**Alcance.** La biblioteca demuestra dos equivalencias, una mediante una cota para los incrementos y otra mediante [una segunda suma racional](../companions.es.md). La conjetura completa sigue abierta. Los módulos de Lean se pueden compilar sin ejecutar los experimentos de Python.
+**Alcance.** La biblioteca demuestra tres equivalencias mediante una cota para los incrementos, [una segunda suma racional](../companions.es.md) y [una suma con partes enteras](../floor.es.md). La conjetura completa sigue abierta. Los módulos de Lean se pueden compilar sin ejecutar los experimentos de Python.
 
 ## Build and replay / Compilar y verificar
 
@@ -28,9 +28,14 @@ El primer comando descarga las dependencias precompiladas. Si se omite, Lake pue
 | [Residues](Erdos243/Residues.lean) | `LinearResidue`, `residue_determinant`, `sylvester_of_bounded_residue` |
 | [Weighted](Erdos243/Weighted.lean) | `WeightBound`, `HasCompanion`, `weighted_summable_norm`, `weighted_remainder_bound` |
 | [Companion](Erdos243/Companion.lean) | `sylvester_of_companion`, `sylvester_weight_rational`, `sylvester_iff_hasCompanion` |
+| [Brackets](Erdos243/Brackets.lean) | `eventually_proportional`, `sylvester_of_bounded_cross_products` |
+| [Slopes](Erdos243/Slopes.lean) | `SlowSlopes`, `scale_decay`, `slopes_summable_norm` |
+| [SlowVariation](Erdos243/SlowVariation.lean) | `slope_approximation`, `sylvester_of_slow_slopes` |
+| [Rigidity](Erdos243/Rigidity.lean) | `rounded_slow`, `rational_iff_exact_weights` |
+| [FloorWeights](Erdos243/FloorWeights.lean) | `floor_sum_rational_iff`, `half_sum_rational_iff` |
 | [Catalogue](Erdos243/Catalogue.lean) | `hasSum_rat_iff`, `catalogue_iff_conjecture`, `integer_iff_conjecture`, `catalogue_iff_bounded_rises`, `catalogue_iff_companion` |
 
-The [library entry point](Erdos243.lean) imports the proofs. [CheckAxioms.lean](CheckAxioms.lean) lists the declarations audited. All currently listed results depend only on `propext`, `Classical.choice` and `Quot.sound`.
+The [library entry point](Erdos243.lean) imports the proofs and contains `catalogue_iff_half_sum`. [CheckAxioms.lean](CheckAxioms.lean) lists the declarations audited. All currently listed results depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Which formulation? / ¿Qué versión del problema?
 

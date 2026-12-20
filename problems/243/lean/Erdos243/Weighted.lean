@@ -109,10 +109,12 @@ theorem weighted_remainder_bound (hb : WeightBound a b) :
   norm_num at ht ⊢
   exact ht
 
-theorem weighted_tail_step (hb : WeightBound a b) (n : ℕ) :
+end Hypotheses
+
+theorem weighted_tail_step {a : ℕ → ℕ} {b : ℕ → ℤ}
+    (hb : Summable (weighted a b)) (n : ℕ) :
     weightedTail a b n = weighted a b n + weightedTail a b (n+1) := by
-  have hs := (summable_nat_add_iff n).mpr (h.weighted_summable hb)
+  have hs := (summable_nat_add_iff n).mpr hb
   simpa only [weightedTail, zero_add, add_assoc, add_comm 1 n] using hs.tsum_eq_zero_add
 
-end Hypotheses
 end Erdos243

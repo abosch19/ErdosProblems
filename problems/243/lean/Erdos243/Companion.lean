@@ -20,20 +20,16 @@ namespace Erdos243
 
 variable {a : ℕ → ℕ} {b : ℕ → ℤ}
 
-namespace Hypotheses
-variable (h : Hypotheses a)
-include h
-
 theorem companion_integers (s : Orbit a)
     (hc : ∀ n, (s.C n : ℝ) = s.D n * tail a n)
-    (hb : WeightBound a b) {r : ℚ} (hr : (∑' i, weighted a b i) = (r : ℝ)) :
+    (hb : Summable (weighted a b)) {r : ℚ} (hr : (∑' i, weighted a b i) = (r : ℝ)) :
     ∃ z : ℕ → ℤ, (∀ n, (z n : ℝ) = r.den * (s.D n : ℝ) * weightedTail a b n) ∧
       ∀ n, z (n+1) = (a n : ℤ) * z n - (r.den : ℤ) * b n * s.C (n+1) := by
   let Z (n : ℕ) : ℝ := r.den * (s.D n : ℝ) * weightedTail a b n
   have step (n : ℕ) : Z (n+1) =
       (a n : ℝ) * Z n - (r.den : ℝ) * b n * s.C (n+1) := by
     unfold Z
-    rw [h.weighted_tail_step hb n, hc (n+1), s.stepD, Nat.cast_mul, weighted]
+    rw [weighted_tail_step hb n, hc (n+1), s.stepD, Nat.cast_mul, weighted]
     ring
   have integral (n : ℕ) : ∃ t : ℤ, (t : ℝ) = Z n := by
     induction n with
@@ -53,24 +49,13 @@ theorem companion_integers (s : Orbit a)
   rw [← hz, ← hz] at he
   exact_mod_cast he
 
-theorem sylvester_of_companion (hb : WeightBound a b) (hf : ∃ᶠ n in atTop, b n ≠ 0)
-    {r : ℚ} (hr : (∑' i, weighted a b i) = (r : ℝ)) : Sylvester a := by
-  obtain ⟨s,q,_,hd,hc⟩ := h.exists_orbit
-  obtain ⟨z,hz,step⟩ := h.companion_integers s hc hb hr
-  obtain ⟨B,hB⟩ := h.weighted_remainder_bound hb
-  apply s.sylvester_of_bounded_residue h.increasing (z := z) (B := r.den * q * B)
+theorem companion_residue (s : Orbit a) {z : ℕ → ℤ} {v : ℕ} (hvp : 0 < v)
+    (step : ∀ n, z (n+1) = (a n : ℤ) * z n - (v : ℤ) * b n * s.C (n+1))
+    (hf : ∃ᶠ n in atTop, b n ≠ 0) : s.LinearResidue z ∧ ∃ᶠ n in atTop, z n ≠ 0 := by
+  constructor
   · refine Eventually.of_forall fun n => ?_
     rw [step, sub_sub_cancel]
     exact dvd_mul_left _ _
-  · filter_upwards [hB] with n hn
-    have hD : s.D n = q * denominator a 1 n := by simp [hd, denominator]
-    have bound : |(z n : ℝ)| ≤ (r.den : ℝ) * q * B := by
-      rw [hz, abs_mul, abs_of_nonneg (by positivity : 0 ≤ (r.den : ℝ) * s.D n),
-        hD, Nat.cast_mul]
-      have hh := mul_le_mul_of_nonneg_left hn
-        (show (0:ℝ) ≤ (r.den : ℝ) * q by positivity)
-      linarith
-    exact_mod_cast bound
   · by_contra hn
     have hzero : ∀ᶠ n in atTop, z n = 0 := by
       simpa only [not_frequently, not_not] using hn
@@ -79,9 +64,30 @@ theorem sylvester_of_companion (hb : WeightBound a b) (hf : ∃ᶠ n in atTop, b
     change z (n+1) = 0 at hn1
     have he := step n
     rw [hn0, hn1, mul_zero, zero_sub, eq_neg_iff_add_eq_zero, zero_add] at he
-    have hdpos : (0 : ℤ) < r.den := by exact_mod_cast r.den_pos
+    have hdpos : (0 : ℤ) < v := by exact_mod_cast hvp
     have hcpos : (0 : ℤ) < s.C (n+1) := by exact_mod_cast s.posC (n+1)
     exact mul_ne_zero (mul_ne_zero hdpos.ne' hbn) hcpos.ne' he
+
+namespace Hypotheses
+variable (h : Hypotheses a)
+include h
+
+theorem sylvester_of_companion (hb : WeightBound a b) (hf : ∃ᶠ n in atTop, b n ≠ 0)
+    {r : ℚ} (hr : (∑' i, weighted a b i) = (r : ℝ)) : Sylvester a := by
+  obtain ⟨s,q,_,hd,hc⟩ := h.exists_orbit
+  obtain ⟨z,hz,step⟩ := companion_integers s hc (h.weighted_summable hb) hr
+  obtain ⟨B,hB⟩ := h.weighted_remainder_bound hb
+  obtain ⟨hl,hnz⟩ := companion_residue s r.den_pos step hf
+  apply s.sylvester_of_bounded_residue h.increasing hl (B := r.den * q * B) _ hnz
+  filter_upwards [hB] with n hn
+  have hD : s.D n = q * denominator a 1 n := by simp [hd, denominator]
+  have bound : |(z n : ℝ)| ≤ (r.den : ℝ) * q * B := by
+    rw [hz, abs_mul, abs_of_nonneg (by positivity : 0 ≤ (r.den : ℝ) * s.D n),
+      hD, Nat.cast_mul]
+    have hh := mul_le_mul_of_nonneg_left hn
+      (show (0:ℝ) ≤ (r.den : ℝ) * q by positivity)
+    linarith
+  exact_mod_cast bound
 
 /-- The extra weights in the converse have an elementary formula. -/
 theorem sylvester_weight_bound (hs : Sylvester a) :

@@ -48,37 +48,44 @@ theorem exact_of_small_residue (hz : s.LinearResidue z)
   rw [Int.abs_eq_natAbs] at hlt
   omega
 
-theorem exact_of_bounded_residue (hz : s.LinearResidue z) {B : ℕ}
-    (hb : ∀ᶠ n in atTop, |z n| ≤ (B : ℤ)) :
-    ∀ᶠ n in atTop, z n ^ 2 * s.jump (n+1) = z (n+1) ^ 2 * s.jump n := by
-  apply s.exact_of_small_residue hz
-  have hsm := s.small (4*B^2 + 1)
-  filter_upwards [hb, (tendsto_add_atTop_nat 1).eventually hb, hsm,
-    (tendsto_add_atTop_nat 1).eventually hsm] with n hn hn1 hs hs1
-  change |z (n+1)| ≤ (B : ℤ) at hn1
-  change ((↑(4*B^2 + 1 : ℕ)) : ℤ) * |s.jump n| < s.C n at hs
-  change ((↑(4*B^2 + 1 : ℕ)) : ℤ) * |s.jump (n+1)| < s.C (n+1) at hs1
+/-- A bounded sequence u with small modular determinants has exactly zero
+determinants on a tail. This form also applies to determinants of rational slopes. -/
+theorem exact_of_bounded_determinants {u : ℕ → ℤ}
+    (hd : ∀ᶠ n in atTop, (s.C (n+1) : ℤ) ∣
+      u n * s.jump (n+1) - u (n+1) * s.jump n) {B : ℕ}
+    (hb : ∀ᶠ n in atTop, |u n| ≤ (B : ℤ)) :
+    ∀ᶠ n in atTop, u n * s.jump (n+1) = u (n+1) * s.jump n := by
+  have hsm := s.small (4*B + 1)
+  filter_upwards [hd, hb, (tendsto_add_atTop_nat 1).eventually hb, hsm,
+    (tendsto_add_atTop_nat 1).eventually hsm] with n hdv hb0 hb1 hs hs1
+  change |u (n+1)| ≤ (B : ℤ) at hb1
+  change ((↑(4*B + 1 : ℕ)) : ℤ) * |s.jump n| < s.C n at hs
+  change ((↑(4*B + 1 : ℕ)) : ℤ) * |s.jump (n+1)| < s.C (n+1) at hs1
   push_cast at hs hs1
-  have hb0 : z n ^ 2 ≤ (B : ℤ)^2 := by
-    simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) hn 2
-  have hb1 : z (n+1) ^ 2 ≤ (B : ℤ)^2 := by
-    simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) hn1 2
   have hc : (s.C n : ℤ) - s.C (n+1) ≤ |s.jump n| := by
     simpa [jump] using neg_le_abs (s.jump n)
   have he := mul_le_mul_of_nonneg_right hb0 (abs_nonneg (s.jump (n+1)))
   have he1 := mul_le_mul_of_nonneg_right hb1 (abs_nonneg (s.jump n))
-  linarith [abs_nonneg (s.jump (n+1)), Int.natCast_nonneg (s.C (n+1))]
+  have hh := abs_sub (u n * s.jump (n+1)) (u (n+1) * s.jump n)
+  rw [abs_mul, abs_mul] at hh
+  have ht : |u n * s.jump (n+1) - u (n+1) * s.jump n| < (s.C (n+1) : ℤ) := by
+    linarith [abs_nonneg (s.jump (n+1)), Int.natCast_nonneg (s.C (n+1))]
+  apply sub_eq_zero.mp
+  apply Int.eq_zero_of_dvd_of_natAbs_lt_natAbs hdv
+  rw [Int.abs_eq_natAbs] at ht
+  omega
 
-/-- A nonzero bounded solution of the linear congruence forces the recurrence. -/
-theorem sylvester_of_bounded_residue (ha : StrictMono a) (hz : s.LinearResidue z)
-    {B : ℕ} (hb : ∀ᶠ n in atTop, |z n| ≤ (B : ℤ)) (hf : ∃ᶠ n in atTop, z n ≠ 0) :
+/-- Any bounded nontrivial proportional sequence bounds the jumps themselves. -/
+theorem sylvester_of_proportional (ha : StrictMono a) {u : ℕ → ℤ}
+    (heq : ∀ᶠ n in atTop, u n * s.jump (n+1) = u (n+1) * s.jump n)
+    {B : ℕ} (hb : ∀ᶠ n in atTop, |u n| ≤ (B : ℤ)) (hf : ∃ᶠ n in atTop, u n ≠ 0) :
     Sylvester a := by
   by_contra hu
   obtain ⟨N, hN⟩ := eventually_atTop.mp
-    ((s.exact_of_bounded_residue hz hb).and (s.eventually_ne_zero hu))
+    (heq.and (s.eventually_ne_zero hu))
   obtain ⟨i, hi, hzi⟩ := frequently_atTop.mp hf N
   have prop (n : ℕ) (hn : i ≤ n) :
-      z i ^ 2 * s.jump n = z n ^ 2 * s.jump i := by
+      u i * s.jump n = u n * s.jump i := by
     induction n, hn using Nat.le_induction with
     | base => rfl
     | succ k hk ih =>
@@ -86,19 +93,39 @@ theorem sylvester_of_bounded_residue (ha : StrictMono a) (hz : s.LinearResidue z
       apply mul_left_cancel₀ hne
       linear_combination s.jump (k+1) * ih + s.jump i * he
   apply hu
-  apply s.sylvester_of_bounded_rises ha (H := B ^ 2 * (s.jump i).natAbs)
+  apply s.sylvester_of_bounded_rises ha (H := B * (s.jump i).natAbs)
   filter_upwards [hb, eventually_ge_atTop i] with n hn hni
   have eq := congrArg Int.natAbs (prop n hni)
-  simp only [Int.natAbs_mul, Int.natAbs_pow] at eq
-  have bound : (s.jump n).natAbs ≤ B ^ 2 * (s.jump i).natAbs := by
+  simp only [Int.natAbs_mul] at eq
+  have bound : (s.jump n).natAbs ≤ B * (s.jump i).natAbs := by
     rw [Int.abs_eq_natAbs] at hn
-    have le : (z n).natAbs ≤ B := by omega
+    have le : (u n).natAbs ≤ B := by omega
     calc
-      _ ≤ (z i).natAbs^2 * (s.jump n).natAbs :=
-        Nat.le_mul_of_pos_left _ (pow_pos (Int.natAbs_pos.mpr hzi) _)
-      _ = (z n).natAbs^2 * (s.jump i).natAbs := eq
-      _ ≤ _ := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left le _)
+      _ ≤ (u i).natAbs * (s.jump n).natAbs :=
+        Nat.le_mul_of_pos_left _ (Int.natAbs_pos.mpr hzi)
+      _ = (u n).natAbs * (s.jump i).natAbs := eq
+      _ ≤ _ := Nat.mul_le_mul_right _ le
   unfold jump at bound ⊢
   omega
+
+theorem bounded_squares {B : ℕ} (hb : ∀ᶠ n in atTop, |z n| ≤ (B : ℤ)) :
+    ∀ᶠ n in atTop, |z n ^ 2| ≤ ((B ^ 2 : ℕ) : ℤ) := by
+  filter_upwards [hb] with n hn
+  rw [abs_of_nonneg (sq_nonneg _), Nat.cast_pow]
+  simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) hn 2
+
+theorem exact_of_bounded_residue (hz : s.LinearResidue z) {B : ℕ}
+    (hb : ∀ᶠ n in atTop, |z n| ≤ (B : ℤ)) :
+    ∀ᶠ n in atTop, z n ^ 2 * s.jump (n+1) = z (n+1) ^ 2 * s.jump n :=
+  s.exact_of_bounded_determinants (u := fun n => z n ^ 2)
+    (s.residue_determinant hz) (bounded_squares hb)
+
+/-- A nonzero bounded solution of the linear congruence forces the recurrence. -/
+theorem sylvester_of_bounded_residue (ha : StrictMono a) (hz : s.LinearResidue z)
+    {B : ℕ} (hb : ∀ᶠ n in atTop, |z n| ≤ (B : ℤ)) (hf : ∃ᶠ n in atTop, z n ≠ 0) :
+    Sylvester a := by
+  apply s.sylvester_of_proportional ha (u := fun n => z n ^ 2)
+    (s.exact_of_bounded_residue hz hb) (bounded_squares hb)
+  exact hf.mono fun _ hn => pow_ne_zero 2 hn
 
 end Erdos243.Orbit

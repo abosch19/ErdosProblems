@@ -47,6 +47,10 @@ La hipótesis del límite da $W_{n+1}/W_n=a_n^2/a_{n+1}\to1$. Esto controla el *
 
 Sea $x_n=\sum_{i\ge n}1/a_i$. La recurrencia también equivale a que existan enteros $b_n$, no nulos infinitas veces, tales que $P_n|b_n|\le K a_n^2$ desde cierto índice y $\sum b_nx_{n+1}$ sea racional. El punto decisivo es que un determinante divisible por $C_{n+1}$ termina siendo más pequeño que ese entero en valor absoluto. [Demostración paso a paso](companions.es.md) · [Código Lean](lean/Erdos243/Companion.lean).
 
+## Una suma explícita
+
+La [clasificación completa de las sumas con parte entera](floor.es.md) da una tercera equivalencia. La suma $\sum_n\lfloor a_n/2\rfloor x_{n+1}$ es racional si y solo si se cumple la recurrencia. La variante sin el factor $1/2$, es decir, $\sum_n a_n x_{n+1}$, siempre es irracional. [Teoremas en Lean](lean/Erdos243/FloorWeights.lean).
+
 ## Cómo revisar el trabajo
 
 | Material | Alcance |
