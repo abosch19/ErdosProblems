@@ -11,7 +11,7 @@
 Install [elan](https://github.com/leanprover/elan) and Git. From this directory, the [toolchain](lean-toolchain) and [manifest](lake-manifest.json) select Lean and mathlib v4.37.1. On a fresh checkout, download the compiled dependencies for the imports and then run the checks.
 
 ```sh
-lake exe cache get Mathlib.Analysis.SpecificLimits.Normed Mathlib.Data.Nat.ChineseRemainder Mathlib.Data.Int.Cast.Lemmas Mathlib.Data.Nat.GCD.Basic Mathlib.Order.Filter.AtTopBot.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity Mathlib.Tactic.GCongr Mathlib.Algebra.Order.Ring.Abs
+lake exe cache get Mathlib.Analysis.SpecificLimits.Normed Mathlib.Data.Nat.ChineseRemainder Mathlib.Data.Int.Cast.Lemmas Mathlib.Data.Nat.GCD.Basic Mathlib.Order.Filter.AtTopBot.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity Mathlib.Tactic.GCongr Mathlib.Algebra.Order.Ring.Abs Mathlib.Topology.Instances.Rat
 ./verify.sh
 ```
 
@@ -28,8 +28,19 @@ El primer comando descarga las dependencias precompiladas. Si se omite, Lake pue
 | [Residues](Erdos243/Residues.lean) | `LinearResidue`, `residue_determinant`, `sylvester_of_bounded_residue` |
 | [Weighted](Erdos243/Weighted.lean) | `WeightBound`, `HasCompanion`, `weighted_summable_norm`, `weighted_remainder_bound` |
 | [Companion](Erdos243/Companion.lean) | `sylvester_of_companion`, `sylvester_weight_rational`, `sylvester_iff_hasCompanion` |
+| [Catalogue](Erdos243/Catalogue.lean) | `hasSum_rat_iff`, `catalogue_iff_conjecture`, `integer_iff_conjecture`, `catalogue_iff_bounded_rises`, `catalogue_iff_companion` |
 
 The [library entry point](Erdos243.lean) imports the proofs. [CheckAxioms.lean](CheckAxioms.lean) lists the declarations audited. All currently listed results depend only on `propext`, `Classical.choice` and `Quot.sound`.
+
+## Which formulation? / ¿Qué versión del problema?
+
+[Catalogue.lean](Erdos243/Catalogue.lean) proves that the following propositions are equivalent.
+
+* `Conjecture` uses positive natural numbers and the condition that the real sum is rational.
+* `CatalogueStatement` uses the index, natural subtraction and rational summability conventions of [Formal Conjectures, #243](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/243.lean). A possible initial zero is dropped. Lean defines the reciprocal of zero to be zero.
+* `IntegerStatement` allows signed, nonzero integers. Every strictly increasing sequence of integers is eventually positive.
+
+La demostración usa la inclusión topológica de los racionales en los reales, la estabilidad de la suma ante la supresión de un prefijo finito y el hecho de que la recurrencia solo se exige desde algún índice. El proyecto enuncia las tres versiones localmente. No importa ni presupone el teorema abierto de la base externa.
 
 ## Additional checks / Verificadores adicionales
 

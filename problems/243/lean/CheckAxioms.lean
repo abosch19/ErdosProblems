@@ -18,3 +18,8 @@ import Erdos243
 #print axioms Erdos243.Hypotheses.sylvester_of_companion
 #print axioms Erdos243.Hypotheses.sylvester_weight_rational
 #print axioms Erdos243.sylvester_iff_hasCompanion
+#print axioms Erdos243.hasSum_rat_iff
+#print axioms Erdos243.catalogue_iff_conjecture
+#print axioms Erdos243.catalogue_iff_bounded_rises
+#print axioms Erdos243.catalogue_iff_companion
+#print axioms Erdos243.integer_iff_conjecture

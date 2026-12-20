@@ -15,6 +15,8 @@ $$
 
 ¿Existe un $N$ tal que $a_{n+1}=a_n^2-a_n+1$ para todo $n\ge N$? [Enunciado de Erdős](https://erdosproblemaday.com/problem/243) · [Informe de avances](https://erdosproblemaday.com/report/243).
 
+La versión con enteros no nulos admite un prefijo finito de términos negativos. [Lean verifica la equivalencia](lean/Erdos243/Catalogue.lean) entre esa versión, la de enteros positivos y la que usa sumabilidad en $\mathbb Q$ en [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/243.lean).
+
 ## El criterio verificado
 
 Escribimos $P_n=\prod_{j<n}a_j$ con $P_0=1$, y $W_n=P_n/a_n$. Bajo las dos condiciones anteriores y la monotonía y positividad indicadas,

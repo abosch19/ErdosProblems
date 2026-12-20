@@ -1,6 +1,6 @@
 module
 
-public import Erdos243.Companion
+public import Erdos243.Catalogue
 
 /-!
 Theorems about positive reciprocal sums in Erdős problem 243.

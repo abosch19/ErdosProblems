@@ -15,6 +15,8 @@ $$
 
 Must there be an $N$ such that $a_{n+1}=a_n^2-a_n+1$ for every $n\ge N$? [Original question](https://erdosproblemaday.com/problem/243) · [Progress report](https://erdosproblemaday.com/report/243).
 
+The signed version permits a finite prefix of negative terms. [Lean proves the equivalence](lean/Erdos243/Catalogue.lean) between nonzero signed integers, positive integers and the summability-in-$\mathbb Q$ formulation of [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/243.lean).
+
 ## The verified criterion
 
 Write $P_n=\prod_{j<n}a_j$, with $P_0=1$, and $W_n=P_n/a_n$. Under the hypotheses above,

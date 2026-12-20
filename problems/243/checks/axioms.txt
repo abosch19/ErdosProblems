@@ -16,3 +16,8 @@
 'Erdos243.Hypotheses.sylvester_of_companion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos243.Hypotheses.sylvester_weight_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos243.sylvester_iff_hasCompanion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos243.hasSum_rat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos243.catalogue_iff_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos243.catalogue_iff_bounded_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos243.catalogue_iff_companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos243.integer_iff_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
