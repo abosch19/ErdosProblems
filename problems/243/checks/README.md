@@ -13,6 +13,7 @@ The command above checks local links, runs the finite calculations with assertio
 | [Base](verificar-243.py) | Discriminantes, obstrucciones modulares y caracteres |
 | [Alternancia](verificar-243-alternancia.py) | Paridad, representantes y tramos construidos |
 | [Cuadrados](verificar-243-cuadrados.py) | Congruencias y bloques de alturas |
+| [Cuatro unidades](verificar-243-cuatro.py) | Cruces de récord, divisibilidad y factores de los términos |
 | [Desplazados](verificar-243-desplazados.py) | Factores comunes y valores críticos |
 | [Exponentes](verificar-243-exponentes.py) | Determinantes de Hankel y órdenes de Padé |
 | [Fases](verificar-243-fases.py) | Reciprocidad y transiciones entre estados |

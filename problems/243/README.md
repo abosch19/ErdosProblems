@@ -51,6 +51,16 @@ Let $x_n=\sum_{i\ge n}1/a_i$. The recurrence is also equivalent to the existence
 
 The [complete classification of sums with floor weights](floor.md) yields a third equivalence. The sum $\sum_n\lfloor a_n/2\rfloor x_{n+1}$ is rational if and only if the recurrence holds. The sum $\sum_n a_n x_{n+1}$ is always irrational. [Formal theorems](lean/Erdos243/FloorWeights.lean).
 
+## Records of the reduced numerators
+
+Let $p_n$ be the numerator of $x_n$ in lowest terms and $R_n$ its running maximum. Put
+
+$$
+ E_2(N)=\sum_{n<N}\min\bigl\{R_{n+1}-R_n,(p_{n+1}-p_n-2)_+\bigr\}.
+$$
+
+The recurrence is equivalent to $E_2(N)=O(\sqrt{R_N})$. Only rises setting new records count. Arbitrarily large drops and recoveries below the previous record contribute zero. [Proof of the criterion](records.md) · [Lean](lean/Erdos243/Two.lean) · [Further restrictions for jumps up to four](notes/erdos-243-cuatro.md).
+
 ## How to review
 
 | Material | Scope |

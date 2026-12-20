@@ -51,6 +51,16 @@ Sea $x_n=\sum_{i\ge n}1/a_i$. La recurrencia también equivale a que existan ent
 
 La [clasificación completa de las sumas con parte entera](floor.es.md) da una tercera equivalencia. La suma $\sum_n\lfloor a_n/2\rfloor x_{n+1}$ es racional si y solo si se cumple la recurrencia. La variante sin el factor $1/2$, es decir, $\sum_n a_n x_{n+1}$, siempre es irracional. [Teoremas en Lean](lean/Erdos243/FloorWeights.lean).
 
+## Los récords de los numeradores reducidos
+
+Si $p_n$ es el numerador de $x_n$ en forma irreducible y $R_n$ es su máximo hasta $n$, definimos
+
+$$
+ E_2(N)=\sum_{n<N}\min\bigl\{R_{n+1}-R_n,(p_{n+1}-p_n-2)_+\bigr\}.
+$$
+
+La recurrencia equivale a $E_2(N)=O(\sqrt{R_N})$. Solo cuentan las subidas que baten récord. Una caída de cualquier tamaño y su recuperación por debajo del récord anterior no aportan nada. [Prueba del criterio](records.es.md) · [Lean](lean/Erdos243/Two.lean) · [Restricciones para cuatro unidades](notes/erdos-243-cuatro.md).
+
 ## Cómo revisar el trabajo
 
 | Material | Alcance |

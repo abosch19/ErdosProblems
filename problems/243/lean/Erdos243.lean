@@ -2,11 +2,13 @@ module
 
 public import Erdos243.Catalogue
 public import Erdos243.FloorWeights
+public import Erdos243.Two
 
 /-!
 Theorems about positive reciprocal sums in Erdős problem 243.
 Entry points include `Erdos243.sylvester_iff_bounded_rises`,
-`Erdos243.sylvester_iff_hasCompanion` and
+`Erdos243.sylvester_iff_hasCompanion`,
+`Erdos243.Hypotheses.sylvester_iff_record_excess` and
 `Erdos243.Hypotheses.floor_sum_rational_iff`.
 -/
 
@@ -21,5 +23,15 @@ public theorem catalogue_iff_half_sum :
   rw [catalogue_iff_conjecture]
   exact ⟨fun H a h => h.half_sum_rational_iff.mpr (H a h),
     fun H a h => h.half_sum_rational_iff.mp (H a h)⟩
+
+/-- A reduced-numerator criterion equivalent to the full catalogue statement.
+Only the existence of the bound remains a hypothesis on the right. -/
+public theorem catalogue_iff_record_excess :
+    CatalogueStatement ↔ ∀ (a : ℕ → ℕ) (h : Hypotheses a),
+      ∃ L : ℕ, ∀ᶠ n in atTop,
+        h.tailOrbit.excess 2 n ^ 2 ≤ L * h.tailOrbit.record n := by
+  rw [catalogue_iff_conjecture]
+  exact ⟨fun H a h => h.sylvester_iff_record_excess.mp (H a h),
+    fun H a h => h.sylvester_iff_record_excess.mpr (H a h)⟩
 
 end Erdos243

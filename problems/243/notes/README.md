@@ -17,6 +17,8 @@ Las notas suelen empezar en $a_1$. En Lean la sucesión empieza en $a_0$. Con í
 | Nota | Qué se estudia |
 | --- | --- |
 | [Intervalos](erdos-243-intervalos.md) | Subida máxima necesaria al ganar altura en cualquier intervalo |
+| [Dos unidades](../records.es.md) | Criterio verificado en Lean que solo cuenta pasos que baten récord |
+| [Cuatro unidades](erdos-243-cuatro.md) | Dos primos persistentes, magnitud de las cancelaciones y factorización |
 | [Récords](erdos-243-records.md) | Cancelaciones individuales y acumuladas al cruzar nuevos máximos |
 | [Persistencia de primos](erdos-243-primos.md) | Saltos de los numeradores al reducir las fracciones |
 | [Fases](erdos-243-fases.md) | Reciprocidad cuadrática en el caso de subidas de tamaño hasta tres |

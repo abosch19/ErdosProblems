@@ -11,6 +11,10 @@ B=12, longitud de M en bits=692, pares verificados=3456
 B=16, longitud de M en bits=1066, pares verificados=8192
 B=24, longitud de M en bits=2153, pares verificados=27648
 B=32, longitud de M en bits=3293, pares verificados=65536
+=== verificar-243-cuatro.py
+Record crossings: 40608 local triples, 638 multi-level jumps
+Potential divisibilities: 61026
+Telescoping products: 3211 including 2287 with zero-cost entries
 === verificar-243-desplazados.py
 Pasos, cancelaciones e imágenes iguales a 1 (94668, 30074, 4336)
 Composiciones y valores críticos (4000, 2000)
