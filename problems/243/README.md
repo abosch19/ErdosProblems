@@ -65,6 +65,10 @@ The recurrence is equivalent to $E_2(N)=O(\sqrt{R_N})$. Only rises setting new r
 
 For each fixed $r\ge1$, the recurrence is equivalent to the existence of $r$ integer weight columns independent on every tail, with rational sums and $|b_{nj}|/a_n\le f_j(W_n)$ eventually for nonincreasing functions such that $x\prod_j f_j(x)\to0$. The proof allows arbitrary gaps between independent rows. [Rank inequality and application](rank.md) · [Lean](lean/Erdos243/RankWeights.lean).
 
+## Independence under the original hypotheses alone
+
+Take $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$ with $\gamma>0$ rational and bounded integers $c_n$. Then $\sum c_n B_n x_{n+1}$ is rational if and only if $c_n=0$ eventually. It follows that all parts of any partition into infinite sets give linearly independent sums together with $1$. [Proof](ceiling.md) · [Lean](lean/Erdos243/Partitions.lean) · [Algebraic extension on paper](notes/erdos-243-techos.md).
+
 ## How to review
 
 | Material | Scope |

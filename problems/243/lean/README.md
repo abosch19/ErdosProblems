@@ -2,9 +2,9 @@
 
 [English overview](../README.md) · [Resumen en español](../README.es.md) · [Axiom audit](../checks/axioms.txt)
 
-**Scope.** The formal proof covers bounded rises, [reduced numerator records](../records.md), rational weighted sums, [the rank bound](../rank.md) and the [classification for floor weights](../floor.md). `Erdos243.Conjecture` is a definition. The library does not contain a proof of that proposition.
+**Scope.** The formal proof covers bounded rises, [reduced numerator records](../records.md), rational weighted sums, [the rank bound](../rank.md) the [classification for floor weights](../floor.md) and [linear independence for partitions with ceiling weights](../ceiling.md). `Erdos243.Conjecture` is a definition. The library does not contain a proof of that proposition.
 
-**Alcance.** La biblioteca demuestra cinco equivalencias mediante una cota para los incrementos, [los récords de los numeradores](../records.es.md), [una segunda suma racional](../companions.es.md), [el rango de varias sumas](../rank.es.md) y [una suma con partes enteras](../floor.es.md). La conjetura completa sigue abierta. Los módulos de Lean se pueden compilar sin ejecutar los experimentos de Python.
+**Alcance.** La biblioteca demuestra cinco equivalencias mediante una cota para los incrementos, [los récords de los numeradores](../records.es.md), [una segunda suma racional](../companions.es.md), [el rango de varias sumas](../rank.es.md) y [una suma con partes enteras](../floor.es.md). Además demuestra [la independencia lineal de las sumas con techo](../ceiling.es.md). La conjetura completa sigue abierta. Los módulos de Lean se pueden compilar sin ejecutar los experimentos de Python.
 
 ## Build and replay / Compilar y verificar
 
@@ -40,6 +40,9 @@ El primer comando descarga las dependencias precompiladas. Si se omite, Lake pue
 | [SlowVariation](Erdos243/SlowVariation.lean) | `slope_approximation`, `sylvester_of_slow_slopes` |
 | [Rigidity](Erdos243/Rigidity.lean) | `rounded_slow`, `rational_iff_exact_weights` |
 | [FloorWeights](Erdos243/FloorWeights.lean) | `floor_sum_rational_iff`, `half_sum_rational_iff` |
+| [Powers](Erdos243/Powers.lean) | `numerator_decay`, `exact_powers`, `finite_support_of_power_gap` |
+| [Ceiling](Erdos243/Ceiling.lean) | `ceilingWeight`, `ceiling_summable`, `ceiling_rational_iff` |
+| [Partitions](Erdos243/Partitions.lean) | `ceilingPart_none`, `ceilingPart_some`, `ceiling_partition_independent` |
 | [Catalogue](Erdos243/Catalogue.lean) | `hasSum_rat_iff`, `catalogue_iff_conjecture`, `integer_iff_conjecture`, `catalogue_iff_bounded_rises`, `catalogue_iff_companion` |
 
 The [library entry point](Erdos243.lean) imports the proofs and contains `catalogue_iff_half_sum`, `catalogue_iff_rank` and `catalogue_iff_record_excess`. [CheckAxioms.lean](CheckAxioms.lean) lists the declarations audited. All currently listed results depend only on `propext`, `Classical.choice` and `Quot.sound`.

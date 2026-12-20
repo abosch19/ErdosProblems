@@ -78,4 +78,6 @@ En efecto, $W_n$ está separado de cero finalmente, pues $C_n\sim qW_n$ es enter
 
 Si hubiera $r$ combinaciones linealmente independientes de los $T_j$ con valor racional, podríamos tomar coeficientes enteros. Sus pesos serían independientes en cada cola, pues cada clase de residuos aparece infinitas veces con $d_n>0$. Hay índices $m$ arbitrariamente grandes tales que $W_n\ge W_m/2$ para todo $n\ge m$, tomando valores cercanos al ínfimo positivo de cada cola. Para alguna constante $K$ fijada por los coeficientes, podemos tomar todos los $t_j$ iguales a $K/((m+1)W_m^{1/r})$. El lado derecho de (1) tiende a cero. Así, la aplicación de $\mathbb Q^k$ a $\mathbb R/\mathbb Q$ dada por los $T_j$ tiene núcleo de dimensión a lo sumo $r-1$, lo que demuestra la cota.
 
+Un [resultado complementario](ceiling.es.md) demuestra independencia lineal completa para otros pesos, que usan un desplazamiento y el redondeo hacia arriba.
+
 **Alcance.** La cota de rango y la equivalencia están formalizadas. La aplicación final es una deducción adicional. Sigue pendiente obtener, a partir de las solas hipótesis de Erdős, una familia con las propiedades del criterio o cualquier otra prueba de la recurrencia.

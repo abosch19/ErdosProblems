@@ -20,6 +20,8 @@ El [criterio de los récords](problems/243/records.es.md) usa los numeradores de
 
 La [cota de rango](problems/243/rank.es.md) permite usar varias columnas de pesos. Para dos columnas independientes con sumas racionales, bastan por ejemplo las cotas $|b_{n1}|/a_n\le W_n^{-0.7}$ y $|b_{n2}|/a_n\le W_n^{-0.4}$ desde cierto índice.
 
+Hay además un [resultado de independencia lineal](problems/243/ceiling.es.md) que vale sin hipótesis adicionales. Si $\gamma>0$ es racional y $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$, las sumas de $B_n x_{n+1}$ sobre cualquier partición en conjuntos infinitos son linealmente independientes sobre $\mathbb Q$ junto con el número $1$.
+
 [Leer el argumento](problems/243/README.es.md) · [Examinar el enunciado formal](problems/243/lean/Erdos243/Observable.lean) · [Pregunta original](https://erdosproblemaday.com/problem/243)
 
 ## Cómo comprobar los resultados

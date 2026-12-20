@@ -20,6 +20,8 @@ The [record criterion](problems/243/records.md) works with the reduced numerator
 
 The [rank bound](problems/243/rank.md) allows several weight columns. For example, two independent columns with rational sums and eventual bounds $|b_{n1}|/a_n\le W_n^{-0.7}$ and $|b_{n2}|/a_n\le W_n^{-0.4}$ suffice.
 
+A separate [linear independence result](problems/243/ceiling.md) holds under the original hypotheses alone. For any positive rational $\gamma$, take $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$. The sums of $B_n x_{n+1}$ over any partition into infinite sets are linearly independent over $\mathbb Q$ together with $1$.
+
 [Read the proof outline](problems/243/README.md) · [Inspect the formal statement](problems/243/lean/Erdos243/Observable.lean) · [Original question](https://erdosproblemaday.com/problem/243)
 
 ## Reproduce the results

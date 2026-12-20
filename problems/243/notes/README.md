@@ -45,4 +45,5 @@ Las notas suelen empezar en $a_1$. En Lean la sucesión empieza en $a_0$. Con í
 | [Independencia](erdos-243-independencia.md) | Relaciones algebraicas para sumas con denominador desplazado |
 | [Exponentes](erdos-243-exponentes.md) | Aproximación racional mediante aproximantes de Padé |
 | [Subseries](erdos-243-subseries.md) | Particiones arbitrarias y pesos racionales de altura pequeña |
+| [Pesos con techo](erdos-243-techos.md) | Independencia algebraica para exponentes enteros y una limitación del método |
 | [Telescopado](erdos-243-telescopado.md) | Sumas de funciones racionales que varían con el índice |

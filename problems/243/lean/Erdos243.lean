@@ -4,12 +4,14 @@ public import Erdos243.Catalogue
 public import Erdos243.FloorWeights
 public import Erdos243.Two
 public import Erdos243.RankConverse
+public import Erdos243.Partitions
 
 /-!
 Theorems about positive reciprocal sums in Erdős problem 243.
 Entry points include `Erdos243.sylvester_iff_bounded_rises`,
 `Erdos243.sylvester_iff_hasCompanion`,
 `Erdos243.Hypotheses.sylvester_iff_hasRank`,
+`Erdos243.Hypotheses.ceiling_partition_independent`,
 `Erdos243.Hypotheses.sylvester_iff_record_excess` and
 `Erdos243.Hypotheses.floor_sum_rational_iff`.
 -/

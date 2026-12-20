@@ -78,4 +78,6 @@ Indeed, $W_n$ is eventually bounded away from zero since $C_n\sim qW_n$ is a pos
 
 If $r$ independent linear combinations of the $T_j$ had rational values, we could take integer coefficients. Their weight columns would be independent on every tail, since each residue class occurs infinitely often with $d_n>0$. There are arbitrarily large $m$ with $W_n\ge W_m/2$ for all $n\ge m$, by taking values close to the positive infimum of each tail. For some constant $K$ depending on the coefficients, we can take all the $t_j$ equal to $K/((m+1)W_m^{1/r})$. The right side of (1) tends to zero. Thus the map from $\mathbb Q^k$ to $\mathbb R/\mathbb Q$ defined by the $T_j$ has kernel of dimension at most $r-1$, giving the bound.
 
+A [complementary result](ceiling.md) proves full linear independence for a different choice of weights involving a shift and rounding up.
+
 **Scope.** The rank bound and equivalence have been formalized. The last application is an additional deduction. Deriving a suitable family from Erdős's hypotheses alone, or proving the recurrence by another argument, remains open.

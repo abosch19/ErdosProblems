@@ -59,3 +59,13 @@ import Erdos243
 #print axioms Erdos243.Hypotheses.telescoping_rational
 #print axioms Erdos243.Hypotheses.sylvester_iff_hasRank
 #print axioms Erdos243.catalogue_iff_rank
+#print axioms Erdos243.Orbit.vanishes_of_growth
+#print axioms Erdos243.Hypotheses.numerator_decay
+#print axioms Erdos243.Hypotheses.exact_powers
+#print axioms Erdos243.Hypotheses.finite_support_of_power_gap
+#print axioms Erdos243.Hypotheses.ceiling_limit
+#print axioms Erdos243.Hypotheses.ceiling_estimate
+#print axioms Erdos243.Hypotheses.ceiling_summable
+#print axioms Erdos243.Hypotheses.ceiling_rational_iff
+#print axioms Erdos243.ceilingPart_some
+#print axioms Erdos243.Hypotheses.ceiling_partition_independent

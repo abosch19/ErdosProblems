@@ -65,6 +65,10 @@ La recurrencia equivale a $E_2(N)=O(\sqrt{R_N})$. Solo cuentan las subidas que b
 
 Fijado $r\ge1$, la recurrencia equivale a que existan $r$ columnas de pesos enteros independientes en cada cola, con sumas racionales y $|b_{nj}|/a_n\le f_j(W_n)$ finalmente para funciones no crecientes con $x\prod_j f_j(x)\to0$. La prueba permite huecos arbitrarios entre filas independientes. [Desigualdad de rango y aplicación](rank.es.md) · [Lean](lean/Erdos243/RankWeights.lean).
 
+## Independencia sin hipótesis adicionales
+
+Si $B_n=\lceil(a_n+1)/W_n^\gamma\rceil$ para $\gamma>0$ racional y los $c_n$ son enteros acotados, $\sum c_n B_n x_{n+1}$ es racional si y solo si $c_n=0$ finalmente. Se deduce independencia lineal para todas las partes de cualquier partición en conjuntos infinitos, junto con $1$. [Prueba del teorema](ceiling.es.md) · [Lean](lean/Erdos243/Partitions.lean) · [Extensión algebraica en papel](notes/erdos-243-techos.md).
+
 ## Cómo revisar el trabajo
 
 | Material | Alcance |
